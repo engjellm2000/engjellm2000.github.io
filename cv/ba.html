@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engjëll Mustafa — CV Business Analyst</title>
+  <meta name="author" content="Engjëll Mustafa" />
+  <link rel="stylesheet" href="cv.css" />
+</head>
+<body>
+  <nav class="toolbar" aria-label="Language">
+    <a href="?lang=de" data-lang="de">Deutsch</a>
+    <a href="?lang=en" data-lang="en">English</a>
+    <a href="?lang=sq" data-lang="sq">Shqip</a>
+    <a class="pdf" id="pdf-link" href="pdf/Engjell-Mustafa-Business-Analyst-EN.pdf" download>PDF ↓</a>
+  </nav>
+
+  <main class="page" id="cv"></main>
+
+  <script>
+  /* Business-Analyst variant of the CV. Same layout as index.html (developer CV), different emphasis. */
+  const SITE = "https://engjellm2000.github.io";
+  const CASE = SITE + "/projects/retouren/";
+  const GH = "https://github.com/engjellm2000";
+
+  const T = {
+    /* ============================== ENGLISH ============================== */
+    en: {
+      title: "Engjëll Mustafa — CV Business Analyst",
+      role: "Business Analyst · IT & E-Commerce",
+      stack: "B.Sc. Computer Science · Processes · Requirements · Data (SQL)",
+      location: "Dragash, Kosovo · Remote",
+      sec: { profile: "Profile", skills: "Skills", experience: "Professional experience", projects: "Projects", education: "Education", languages: "Languages", more: "Certificates & more" },
+      profile: "Business analyst with a B.Sc. in Computer Science (grade 8.45/10) and almost three years of hands-on experience in German e-commerce operations: orders, returns, payments and logistics. I combine process knowledge with technical depth — I model processes in BPMN 2.0, write requirements and user stories, analyse data with SQL and Python, and understand how the systems behind a process are built. Looking for a junior position as business analyst, requirements engineer or IT consultant.",
+      skills: [
+        ["Analysis", "Requirements elicitation, user stories and acceptance criteria, MoSCoW prioritisation, stakeholder analysis, root-cause analysis (5-Why)"],
+        ["Processes", "BPMN 2.0 (as-is / to-be), process weak-point analysis, KPI definition"],
+        ["Data", "SQL, Python (data analysis), Excel, KPI dashboards, anomaly detection"],
+        ["Technology", "REST APIs, databases (PostgreSQL), payment and shop integrations (Stripe, Shopify), microservices, Git"],
+        ["Tools & methods", "Jira, Scrum, Docker, GitHub"],
+        ["Domain", "E-commerce: order management, returns, payment providers (Klarna, Billie, Payone), marketplaces (Amazon, OTTO), logistics"],
+      ],
+      jobs: [
+        { title: "Customer Support Specialist (Freelance)", org: "Contorion GmbH · Remote", date: "Nov 2025 – present", bullets: [
+          "End-to-end handling of complex cases for premium tool brands (Stihl, Makita, Festool, DeWalt): cancellations, returns, complaints and delivery problems.",
+          "Interface between customers and internal and external stakeholders: warehouses, suppliers, manufacturers and repair services.",
+          "Working with payment providers Klarna, Billie and Payone; structured documentation of complex cases.",
+        ]},
+        { title: "Customer Support Specialist", org: "MH Handel GmbH · Remote", date: "Feb 2024 – Sep 2025", bullets: [
+          "Order management, refunds, replacements and complaints across several marketplaces (Amazon, OTTO, XXXLutz).",
+          "Shipment and return tracking with logistics partners; structured ticket documentation in Jira.",
+        ]},
+      ],
+      projects: [
+        { name: "Returns process in online retail", sub: "Business analysis case study", meta: "2026", link: CASE, bullets: [
+          "Modelled the <b>as-is and to-be process in BPMN 2.0</b> (4 and 5 lanes) and identified 7 weak points, e.g. a weekly manual refund run and paper-based inspection results.",
+          "<b>SQL analysis</b> of 6,089 returns (synthetic data set): three quarters of the 15.2-day lead time are internal; waiting time drives customer enquiries.",
+          "Derived <b>5 business rules, 10 functional and 5 non-functional requirements</b> and <b>10 user stories</b> with acceptance criteria, prioritised with MoSCoW and exportable to Jira.",
+          "Model calculation and roadmap: refund after <b>5.9 instead of 15.2 days</b>; a quick win without new software already cuts enquiries by 40 %.",
+        ]},
+        { name: "Software projects", sub: "Technical depth for working with development teams", meta: "2025 – 2026", link: GH, bullets: [
+          "<b>ShopClass:</b> marketplace platform of 20 Go microservices with Kafka, PostgreSQL and Kubernetes; checkout, payment and fraud-review flows.",
+          "<b>MITTE:</b> online marketplace with Stripe checkout, stock management, order-management system and AI shopping assistant.",
+          "<b>BI Agent:</b> e-commerce analytics in Python with statistical anomaly detection and evidence-linked reports.",
+        ]},
+      ],
+      edu: { title: "B.Sc. Computer Science", org: "University of Prizren “Ukshin Hoti”, Kosovo", date: "2021 – 2025", grade: "Grade: 8.45 / 10", thesis: "Thesis: e-commerce platform for services built from 8 Node.js microservices with RabbitMQ, Jenkins CI/CD and Kubernetes on AWS." },
+      langs: [["Albanian", "Native"], ["German", "Fluent"], ["English", "Fluent"]],
+      more: [["Goethe-Zertifikat Deutsch B2", "Goethe-Institut, 2018"], ["Driving licence", "Class B"], ["Work setup", "Experienced in remote work"]],
+      pdf: "pdf/Engjell-Mustafa-Business-Analyst-EN.pdf",
+    },
+
+    /* ============================== DEUTSCH ============================== */
+    de: {
+      title: "Engjëll Mustafa — Lebenslauf Business Analyst",
+      role: "Business Analyst · IT & E-Commerce",
+      stack: "B.Sc. Informatik · Prozesse · Anforderungen · Daten (SQL)",
+      location: "Dragash, Kosovo · Remote",
+      sec: { profile: "Profil", skills: "Kenntnisse", experience: "Berufserfahrung", projects: "Projekte", education: "Ausbildung", languages: "Sprachen", more: "Zertifikate & Weiteres" },
+      profile: "Business Analyst mit B.Sc. in Informatik (Note 8,45/10) und fast drei Jahren Praxis in den Abläufen des deutschen E-Commerce: Bestellungen, Retouren, Zahlungen und Logistik. Ich verbinde Prozesswissen mit technischem Verständnis: Ich modelliere Prozesse in BPMN 2.0, formuliere Anforderungen und User Stories, analysiere Daten mit SQL und Python und verstehe, wie die Systeme hinter einem Prozess gebaut sind. Ich suche eine Junior-Position als Business Analyst, Requirements Engineer oder IT-Consultant.",
+      skills: [
+        ["Analyse", "Anforderungserhebung, User Stories und Akzeptanzkriterien, MoSCoW-Priorisierung, Stakeholder-Analyse, Ursachenanalyse (5-Why)"],
+        ["Prozesse", "BPMN 2.0 (Ist / Soll), Schwachstellenanalyse, Definition von Kennzahlen"],
+        ["Daten", "SQL, Python (Datenanalyse), Excel, KPI-Dashboards, Anomalieerkennung"],
+        ["Technik", "REST-APIs, Datenbanken (PostgreSQL), Zahlungs- und Shop-Integrationen (Stripe, Shopify), Microservices, Git"],
+        ["Tools & Methoden", "Jira, Scrum, Docker, GitHub"],
+        ["Fachdomäne", "E-Commerce: Auftragsabwicklung, Retouren, Zahlungsanbieter (Klarna, Billie, Payone), Marktplätze (Amazon, OTTO), Logistik"],
+      ],
+      jobs: [
+        { title: "Customer Support Specialist (Freelancer)", org: "Contorion GmbH · Remote", date: "Nov. 2025 – heute", bullets: [
+          "Durchgängige Bearbeitung komplexer Fälle für Premium-Werkzeugmarken (Stihl, Makita, Festool, DeWalt): Stornierungen, Retouren, Reklamationen und Lieferprobleme.",
+          "Schnittstelle zwischen Kunden sowie internen und externen Beteiligten: Lager, Händler, Hersteller und Reparaturservices.",
+          "Zusammenarbeit mit den Zahlungsanbietern Klarna, Billie und Payone; strukturierte Dokumentation komplexer Fälle.",
+        ]},
+        { title: "Customer Support Specialist", org: "MH Handel GmbH · Remote", date: "Feb. 2024 – Sep. 2025", bullets: [
+          "Auftragsverwaltung, Erstattungen, Ersatzlieferungen und Reklamationen über mehrere Marktplätze (Amazon, OTTO, XXXLutz).",
+          "Sendungs- und Retourenverfolgung mit Logistikpartnern; strukturierte Ticket-Dokumentation in Jira.",
+        ]},
+      ],
+      projects: [
+        { name: "Retourenprozess im Online-Handel", sub: "Business-Analyse-Fallstudie", meta: "2026", link: CASE, bullets: [
+          "<b>Ist- und Soll-Prozess in BPMN 2.0</b> modelliert (4 bzw. 5 Bahnen) und 7 Schwachstellen identifiziert, z. B. wöchentlicher manueller Erstattungslauf und Prüfergebnisse in Excel.",
+          "<b>SQL-Analyse</b> von 6.089 Retouren (synthetischer Datensatz): drei Viertel der Durchlaufzeit von 15,2 Tagen entstehen intern; Wartezeit treibt Kundennachfragen.",
+          "<b>5 Geschäftsregeln, 10 funktionale und 5 nicht-funktionale Anforderungen</b> sowie <b>10 User Stories</b> mit Akzeptanzkriterien abgeleitet, nach MoSCoW priorisiert, als Jira-Import.",
+          "Modellrechnung und Roadmap: Erstattung nach <b>5,9 statt 15,2 Tagen</b>; ein Quick Win ohne neue Software senkt Nachfragen bereits um 40 %.",
+        ]},
+        { name: "Softwareprojekte", sub: "Technisches Verständnis für die Arbeit mit Entwicklungsteams", meta: "2025 – 2026", link: GH, bullets: [
+          "<b>ShopClass:</b> Marktplatz-Plattform aus 20 Go-Microservices mit Kafka, PostgreSQL und Kubernetes; Checkout-, Zahlungs- und Betrugsprüfungsabläufe.",
+          "<b>MITTE:</b> Online-Marktplatz mit Stripe Checkout, Bestandsverwaltung, Order-Management-System und KI-Einkaufsassistent.",
+          "<b>BI Agent:</b> E-Commerce-Analyse in Python mit statistischer Anomalieerkennung und belegbasierten Berichten.",
+        ]},
+      ],
+      edu: { title: "Bachelor of Science in Informatik", org: "Universität Prizren „Ukshin Hoti“, Kosovo", date: "2021 – 2025", grade: "Note: 8,45 / 10", thesis: "Bachelorarbeit: E-Commerce-Plattform für Dienstleistungen aus 8 Node.js-Microservices mit RabbitMQ, Jenkins CI/CD und Kubernetes auf AWS." },
+      langs: [["Albanisch", "Muttersprache"], ["Deutsch", "Fließend"], ["Englisch", "Fließend"]],
+      more: [["Goethe-Zertifikat Deutsch B2", "Goethe-Institut, 2018"], ["Führerschein", "Klasse B"], ["Arbeitsweise", "Erfahren im Remote-Arbeiten"]],
+      pdf: "pdf/Engjell-Mustafa-Business-Analyst-DE.pdf",
+    },
+
+    /* ============================== SHQIP ============================== */
+    sq: {
+      title: "Engjëll Mustafa — CV Business Analyst",
+      role: "Business Analyst · IT & E-Commerce",
+      stack: "B.Sc. Shkenca Kompjuterike · Procese · Kërkesa · Të dhëna (SQL)",
+      location: "Dragash, Kosovë · Remote",
+      sec: { profile: "Profili", skills: "Aftësitë", experience: "Përvoja profesionale", projects: "Projektet", education: "Arsimimi", languages: "Gjuhët", more: "Certifikata & të tjera" },
+      profile: "Business analyst me B.Sc. në Shkenca Kompjuterike (nota 8,45/10) dhe gati tre vjet përvojë praktike në proceset e tregtisë elektronike gjermane: porosi, kthime, pagesa dhe logjistikë. Bashkoj njohurinë e proceseve me thellësinë teknike: modeloj procese në BPMN 2.0, shkruaj kërkesa dhe user stories, analizoj të dhëna me SQL dhe Python dhe e kuptoj si janë ndërtuar sistemet pas një procesi. Kërkoj një pozitë junior si business analyst, requirements engineer ose IT consultant.",
+      skills: [
+        ["Analiza", "Mbledhja e kërkesave, user stories dhe kritere pranimi, prioritizim MoSCoW, analizë e palëve të interesit, analizë e shkaqeve (5-Why)"],
+        ["Proceset", "BPMN 2.0 (aktual / i synuar), analizë e pikave të dobëta, përcaktim i KPI-ve"],
+        ["Të dhënat", "SQL, Python (analizë të dhënash), Excel, dashboard KPI, zbulim anomalish"],
+        ["Teknologjia", "REST API, baza të dhënash (PostgreSQL), integrime pagesash dhe dyqanesh (Stripe, Shopify), mikroshërbime, Git"],
+        ["Mjete & metoda", "Jira, Scrum, Docker, GitHub"],
+        ["Fusha", "E-commerce: menaxhim porosish, kthime, ofrues pagesash (Klarna, Billie, Payone), marketplace (Amazon, OTTO), logjistikë"],
+      ],
+      jobs: [
+        { title: "Customer Support Specialist (Freelancer)", org: "Contorion GmbH · Remote", date: "Nëntor 2025 – sot", bullets: [
+          "Trajtim i plotë i rasteve komplekse për marka premium veglash (Stihl, Makita, Festool, DeWalt): anulime, kthime, reklamacione dhe probleme me dërgesat.",
+          "Ndërlidhës mes klientëve dhe palëve të brendshme e të jashtme: magazina, tregtarë, prodhues dhe servise riparimi.",
+          "Bashkëpunim me ofruesit e pagesave Klarna, Billie dhe Payone; dokumentim i strukturuar i rasteve komplekse.",
+        ]},
+        { title: "Customer Support Specialist", org: "MH Handel GmbH · Remote", date: "Shkurt 2024 – Shtator 2025", bullets: [
+          "Menaxhim porosish, rimbursime, zëvendësime dhe reklamacione në disa platforma (Amazon, OTTO, XXXLutz).",
+          "Ndjekje e dërgesave dhe kthimeve me partnerët logjistikë; dokumentim i strukturuar i tiketave në Jira.",
+        ]},
+      ],
+      projects: [
+        { name: "Procesi i kthimeve në tregtinë online", sub: "Studim rasti në analizë biznesi", meta: "2026", link: CASE, bullets: [
+          "Modelova <b>procesin aktual dhe të synuar në BPMN 2.0</b> (4 dhe 5 korsi) dhe identifikova 7 pika të dobëta, p.sh. rimbursim manual javor dhe rezultate kontrolli në Excel.",
+          "<b>Analizë SQL</b> e 6.089 kthimeve (të dhëna sintetike): tre të katërtat e kohës prej 15,2 ditësh janë të brendshme; pritja shton pyetjet e klientëve.",
+          "Nxora <b>5 rregulla biznesi, 10 kërkesa funksionale dhe 5 jofunksionale</b> si dhe <b>10 user stories</b> me kritere pranimi, të prioritizuara me MoSCoW, për import në Jira.",
+          "Llogaritje modeli dhe roadmap: rimbursim pas <b>5,9 në vend të 15,2 ditëve</b>; një “quick win” pa softuer të ri i ul pyetjet me 40 %.",
+        ]},
+        { name: "Projekte softueri", sub: "Thellësi teknike për punë me ekipet e zhvillimit", meta: "2025 – 2026", link: GH, bullets: [
+          "<b>ShopClass:</b> platformë tregu me 20 mikroshërbime Go, Kafka, PostgreSQL dhe Kubernetes; procese checkout-i, pagesash dhe kontrolli kundër mashtrimit.",
+          "<b>MITTE:</b> treg online me Stripe Checkout, menaxhim stoku, sistem menaxhimi porosish dhe asistent blerjesh me AI.",
+          "<b>BI Agent:</b> analizë e-commerce në Python me zbulim statistikor anomalish dhe raporte të bazuara në prova.",
+        ]},
+      ],
+      edu: { title: "Bachelor në Shkenca Kompjuterike", org: "Universiteti i Prizrenit „Ukshin Hoti“, Kosovë", date: "2021 – 2025", grade: "Nota mesatare: 8,45 / 10", thesis: "Punimi i diplomës: platformë e-commerce për shërbime me 8 mikroshërbime Node.js, RabbitMQ, Jenkins CI/CD dhe Kubernetes në AWS." },
+      langs: [["Shqip", "Gjuhë amtare"], ["Gjermanisht", "Rrjedhshëm"], ["Anglisht", "Rrjedhshëm"]],
+      more: [["Goethe-Zertifikat Deutsch B2", "Goethe-Institut, 2018"], ["Patentë shoferi", "Kategoria B"], ["Mënyra e punës", "Përvojë në punë në distancë"]],
+      pdf: "pdf/Engjell-Mustafa-Business-Analyst-SQ.pdf",
+    },
+  };
+
+  const params = new URLSearchParams(location.search);
+  const lang = T[params.get("lang")] ? params.get("lang") : "en";
+  const t = T[lang];
+
+  const list = (items) => `<ul>${items.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+  const short = (url) => url.replace("https://", "").replace(/\/$/, "");
+
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.getElementById("pdf-link").href = t.pdf;
+  document.querySelectorAll("[data-lang]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.lang === lang)));
+
+  document.getElementById("cv").innerHTML = `
+    <header class="head">
+      <div>
+        <h1>Engjëll Mustafa</h1>
+        <p class="role">${t.role}</p>
+        <p class="stack">${t.stack}</p>
+      </div>
+      <ul class="contact">
+        <li>${t.location}</li>
+        <li><a href="tel:+38349363682">+383 49 363 682</a></li>
+        <li><a href="mailto:engjellm2000@gmail.com"><b>engjellm2000@gmail.com</b></a></li>
+        <li><a href="${SITE}/?lang=${lang}"><b>engjellm2000.github.io</b></a></li>
+        <li><a href="https://www.linkedin.com/in/engjell-mustafa">linkedin.com/in/<b>engjell-mustafa</b></a></li>
+      </ul>
+    </header>
+
+    <section class="profile">
+      <h2>${t.sec.profile}</h2>
+      <p>${t.profile}</p>
+    </section>
+
+    <section>
+      <h2>${t.sec.skills}</h2>
+      <dl class="skills">${t.skills.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    </section>
+
+    <section>
+      <h2>${t.sec.experience}</h2>
+      ${t.jobs.map((j) => `
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">${j.title} <span>— ${j.org}</span></h3>
+            <div class="entry-meta">${j.date}</div>
+          </div>
+          ${list(j.bullets)}
+        </article>`).join("")}
+    </section>
+
+    <section>
+      <h2>${t.sec.projects}</h2>
+      ${t.projects.map((p) => `
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">${p.name} <span>— ${p.sub}</span></h3>
+            <div class="entry-meta">${p.meta}</div>
+          </div>
+          ${list(p.bullets)}
+          <p class="repo"><a href="${p.link}">${short(p.link)}</a></p>
+        </article>`).join("")}
+    </section>
+
+    <section>
+      <h2>${t.sec.education}</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">${t.edu.title} <span>— ${t.edu.org}</span></h3>
+          <div class="entry-meta">${t.edu.date}</div>
+        </div>
+        <p class="sub"><b>${t.edu.grade}</b></p>
+        <p class="sub">${t.edu.thesis}</p>
+      </article>
+    </section>
+
+    <div class="split">
+      <section>
+        <h2>${t.sec.languages}</h2>
+        <ul class="plain">${t.langs.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>
+      </section>
+      <section>
+        <h2>${t.sec.more}</h2>
+        <ul class="plain">${t.more.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>
+      </section>
+    </div>
+  `;
+  </script>
+</body>
+</html>

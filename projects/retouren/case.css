@@ -362,3 +362,9 @@
 .toc-spacer { display: none !important; }
 .case-body { max-width: 780px; }
 @media (max-width: 1080px) { .toc { display: block; } }
+
+@media (max-width: 480px) {
+  .site-header .header-inner { gap: 14px; }
+  .back-link { font-size: 0; }
+  .back-link::before { content: "← Portfolio"; font-size: 14px; }
+}
