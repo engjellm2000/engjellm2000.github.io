@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Engjëll Mustafa — CV</title>
+  <meta name="author" content="Engjëll Mustafa" />
+  <link rel="stylesheet" href="cv.css" />
+</head>
+<body>
+  <nav class="toolbar" aria-label="Language">
+    <a href="?lang=de" data-lang="de">Deutsch</a>
+    <a href="?lang=en" data-lang="en">English</a>
+    <a href="?lang=sq" data-lang="sq">Shqip</a>
+    <a class="pdf" id="pdf-link" href="pdf/Engjell-Mustafa-CV-EN.pdf" download>PDF ↓</a>
+  </nav>
+
+  <main class="page" id="cv"></main>
+
+  <script>
+  const GH = "https://github.com/engjellm2000";
+  const REPO = {
+    shopclass: GH + "/pantreg-go-kafka-event-driven-microservices-platform",
+    mitte: GH + "/mitte-marketplace",
+    bi: GH + "/data-analyst-agent",
+    thesis: GH + "/ecommerce-app",
+  };
+
+  const TECH = {
+    shopclass: ["Go", "Apache Kafka", "PostgreSQL", "Redis", "Next.js", "Docker", "Kubernetes", "Helm", "Prometheus"],
+    mitte: ["Go", "PostgreSQL", "React", "Vite", "Stripe", "Kafka", "Gemini API", "Grafana"],
+    bi: ["Python", "FastAPI", "DuckDB", "PostgreSQL", "Supabase", "Shopify API", "Docker", "pytest"],
+    thesis: ["TypeScript", "Node.js", "RabbitMQ", "Elasticsearch", "Docker", "Kubernetes", "AWS", "Jenkins"],
+  };
+
+  const T = {
+    /* ============================== ENGLISH ============================== */
+    en: {
+      title: "Engjëll Mustafa — CV",
+      role: "Software Developer · Backend & Full-Stack",
+      stack: "B.Sc. Computer Science · Go · Python · TypeScript",
+      location: "Dragash, Kosovo · Remote",
+      sec: { profile: "Profile", skills: "Technical skills", projects: "Projects", experience: "Additional experience", education: "Education", languages: "Languages", more: "Certificates & more" },
+      profile: "Software developer with a B.Sc. in Computer Science (grade 8.45/10), focused on backend and full-stack development with Go, Python and TypeScript. I design and build complete e-commerce systems — event-driven microservices with Kafka and Kubernetes, transactional checkout and payment flows, and data analysis with DuckDB — and document the architecture decisions behind them. All projects are public on GitHub. Looking for a junior position in backend or full-stack development.",
+      skills: [
+        ["Languages", "Go, Python, TypeScript, JavaScript, SQL"],
+        ["Backend & architecture", "REST APIs, gRPC, microservices, modular monolith, event-driven design (Kafka, RabbitMQ), transactional outbox/inbox, sagas, idempotency"],
+        ["Data", "PostgreSQL, Redis, DuckDB, Elasticsearch; data analysis and anomaly detection"],
+        ["Frontend", "React, Next.js, Vite, HTML, CSS"],
+        ["DevOps & operations", "Docker, Docker Compose, Kubernetes, Helm, Jenkins, GitHub Actions (CI/CD), Prometheus, Grafana"],
+        ["Security & quality", "Argon2id, OAuth 2.0 / social login, CSRF protection, PostgreSQL row-level security, rate limiting, automated tests"],
+        ["Integrations & tools", "Stripe, Shopify API, Google Gemini API, Git, GitHub, Jira"],
+      ],
+      projectsNote: "All projects are public on GitHub with full source code and documentation.",
+      source: "Source code ↗",
+      projects: [
+        { key: "shopclass", name: "ShopClass", sub: "Event-driven marketplace platform", meta: "Personal project · 2026", bullets: [
+          "Designed an Albanian-first e-commerce marketplace as <b>20 independently deployable Go services</b> (catalog, cart, checkout, orders, payments, inventory, fraud, invoicing, fulfilment, …), each owning its own PostgreSQL database.",
+          "Implemented reliable messaging with <b>Kafka, a transactional outbox/inbox and idempotent consumers</b>; checkout runs as a saga across services instead of a distributed transaction.",
+          "Built payment-webhook reconciliation (incl. cash on delivery), explainable fraud rules with an admin review queue, and secure sign-in (Argon2id, Google/Apple/Facebook) behind an API gateway with rate limiting.",
+          "Delivered with Docker Compose, Kubernetes manifests, a Helm chart, GitHub Actions CI and Prometheus monitoring; Next.js storefront.",
+        ]},
+        { key: "mitte", name: "MITTE", sub: "German multi-category online marketplace", meta: "Personal project · 2026", bullets: [
+          "<b>Modular monolith</b> in Go with ports-and-adapters boundaries: storefront, customer accounts, cart, promotions and an internal order-management system (OMS).",
+          "Transactional checkout with stock locks against overselling, idempotency keys and <b>Stripe Checkout with webhooks</b>; order events forwarded to Kafka via an outbox.",
+          "<b>AI shopping assistant</b> using Google Gemini function calling against the live catalogue, with automatic fallback to catalogue search.",
+          "Security and operations: CSRF protection, Argon2id, request limits, health checks, Prometheus/Grafana and CI/CD with GitHub Actions.",
+        ]},
+        { key: "bi", name: "BI Agent", sub: "Evidence-led commerce analytics", meta: "Personal project · 2026", bullets: [
+          "Detects unusual sales performance with <b>robust statistical anomaly detection (MAD)</b> and investigates hypotheses through bounded, read-only SQL with step, time and cost budgets.",
+          "Generates evidence-linked reports with explicit assumptions and data limits; JSON/CSV export and an importer for the public Olist e-commerce dataset.",
+          "Cloud mode with Supabase Auth, <b>tenant isolation via row-level security</b> and Shopify OAuth/webhook ingestion; covered by pytest, an evaluation suite and CI.",
+        ]},
+        { key: "thesis", name: "Bachelor thesis", sub: "Service marketplace on microservices", meta: "University project · 2025", bullets: [
+          "E-commerce platform for buying and selling services, built as <b>8 Node.js/TypeScript microservices</b> (auth, users, offers, orders, reviews, chat, messaging, API gateway).",
+          "Asynchronous communication via <b>RabbitMQ</b>; a Jenkins CI/CD pipeline per service; deployment on <b>Kubernetes</b> (Minikube and AWS) with Elasticsearch and APM monitoring.",
+        ]},
+      ],
+      jobs: [
+        { title: "Customer Support Specialist (Freelance)", org: "Contorion GmbH · Remote", date: "Nov 2025 – present", line: "Order, returns and payment processes for a German online retailer of professional tools (Klarna, Billie, Payone); coordination with warehouses and manufacturers."},
+        { title: "Customer Support Specialist", org: "MH Handel GmbH · Remote", date: "Feb 2024 – Sep 2025", line: "Order and returns processing across Amazon, OTTO and XXXLutz; shipment tracking with logistics partners; ticket documentation in Jira."},
+      ],
+      edu: { title: "B.Sc. Computer Science", org: "University of Prizren “Ukshin Hoti”, Kosovo", date: "2021 – 2025", grade: "Grade: 8.45 / 10", thesis: "Thesis: Development of an e-commerce web application with Node.js — microservice architecture, RabbitMQ, CI/CD with Jenkins, Kubernetes deployment." },
+      langs: [["Albanian", "Native"], ["German", "Fluent"], ["English", "Fluent"]],
+      more: [["Goethe-Zertifikat Deutsch B2", "Goethe-Institut, 2018"], ["Driving licence", "Class B"], ["Work setup", "Experienced in remote work"]],
+      pdf: "pdf/Engjell-Mustafa-CV-EN.pdf",
+    },
+
+    /* ============================== DEUTSCH ============================== */
+    de: {
+      title: "Engjëll Mustafa — Lebenslauf",
+      role: "Softwareentwickler · Backend & Full-Stack",
+      stack: "B.Sc. Informatik · Go · Python · TypeScript",
+      location: "Dragash, Kosovo · Remote",
+      sec: { profile: "Profil", skills: "Technische Kenntnisse", projects: "Projekte", experience: "Weitere Berufserfahrung", education: "Ausbildung", languages: "Sprachen", more: "Zertifikate & Weiteres" },
+      profile: "Softwareentwickler mit B.Sc. in Informatik (Note 8,45/10) und Schwerpunkt Backend- und Full-Stack-Entwicklung mit Go, Python und TypeScript. Ich entwerfe und baue vollständige E-Commerce-Systeme — ereignisgesteuerte Microservices mit Kafka und Kubernetes, transaktionale Checkout- und Zahlungsabläufe sowie Datenanalysen mit DuckDB — und dokumentiere die Architekturentscheidungen dahinter. Alle Projekte sind öffentlich auf GitHub. Ich suche eine Junior-Position in der Backend- oder Full-Stack-Entwicklung.",
+      skills: [
+        ["Sprachen", "Go, Python, TypeScript, JavaScript, SQL"],
+        ["Backend & Architektur", "REST-APIs, gRPC, Microservices, modularer Monolith, ereignisgesteuerte Architektur (Kafka, RabbitMQ), Transactional Outbox/Inbox, Sagas, Idempotenz"],
+        ["Daten", "PostgreSQL, Redis, DuckDB, Elasticsearch; Datenanalyse und Anomalieerkennung"],
+        ["Frontend", "React, Next.js, Vite, HTML, CSS"],
+        ["DevOps & Betrieb", "Docker, Docker Compose, Kubernetes, Helm, Jenkins, GitHub Actions (CI/CD), Prometheus, Grafana"],
+        ["Sicherheit & Qualität", "Argon2id, OAuth 2.0 / Social Login, CSRF-Schutz, PostgreSQL Row-Level Security, Rate Limiting, automatisierte Tests"],
+        ["Integrationen & Tools", "Stripe, Shopify API, Google Gemini API, Git, GitHub, Jira"],
+      ],
+      projectsNote: "Alle Projekte sind mit vollständigem Quellcode und Dokumentation öffentlich auf GitHub.",
+      source: "Quellcode ↗",
+      projects: [
+        { key: "shopclass", name: "ShopClass", sub: "Ereignisgesteuerte Marktplatz-Plattform", meta: "Eigenes Projekt · 2026", bullets: [
+          "Konzeption eines albanischsprachigen E-Commerce-Marktplatzes aus <b>20 unabhängig deploybaren Go-Services</b> (Katalog, Warenkorb, Checkout, Bestellungen, Zahlungen, Lager, Betrugsprüfung, Rechnungen, Versand, …) mit jeweils eigener PostgreSQL-Datenbank.",
+          "Zuverlässige Kommunikation über <b>Kafka, Transactional Outbox/Inbox und idempotente Consumer</b>; der Checkout läuft als Saga über mehrere Services statt als verteilte Transaktion.",
+          "Abgleich von Zahlungs-Webhooks (inkl. Nachnahme), nachvollziehbare Betrugsregeln mit Admin-Prüfqueue und sichere Anmeldung (Argon2id, Google/Apple/Facebook) hinter einem API-Gateway mit Rate Limiting.",
+          "Bereitstellung mit Docker Compose, Kubernetes-Manifesten, Helm-Chart, GitHub-Actions-CI und Prometheus-Monitoring; Storefront in Next.js.",
+        ]},
+        { key: "mitte", name: "MITTE", sub: "Deutscher Mehrkategorie-Onlinemarktplatz", meta: "Eigenes Projekt · 2026", bullets: [
+          "<b>Modularer Monolith</b> in Go mit Ports-and-Adapters-Grenzen: Storefront, Kundenkonten, Warenkorb, Aktionen und ein internes Order-Management-System (OMS).",
+          "Transaktionaler Checkout mit Bestandssperren gegen Überverkäufe, Idempotency-Keys und <b>Stripe Checkout mit Webhooks</b>; Bestellereignisse per Outbox an Kafka.",
+          "<b>KI-Einkaufsassistent</b> mit Google-Gemini-Function-Calling auf dem Live-Katalog und automatischem Fallback auf die Katalogsuche.",
+          "Sicherheit und Betrieb: CSRF-Schutz, Argon2id, Request-Limits, Health Checks, Prometheus/Grafana sowie CI/CD mit GitHub Actions.",
+        ]},
+        { key: "bi", name: "BI Agent", sub: "Evidenzbasierte E-Commerce-Analyse", meta: "Eigenes Projekt · 2026", bullets: [
+          "Erkennt auffällige Umsatzentwicklungen mit <b>robuster statistischer Anomalieerkennung (MAD)</b> und prüft Hypothesen per begrenztem, schreibgeschütztem SQL mit Schritt-, Zeit- und Kostenbudgets.",
+          "Erstellt belegbasierte Berichte mit expliziten Annahmen und Datengrenzen; Export als JSON/CSV und Import des öffentlichen Olist-E-Commerce-Datensatzes.",
+          "Cloud-Modus mit Supabase Auth, <b>Mandantentrennung per Row-Level Security</b> und Shopify-OAuth/Webhook-Anbindung; abgesichert durch pytest, Evaluierungssuite und CI.",
+        ]},
+        { key: "thesis", name: "Bachelorarbeit", sub: "Dienstleistungs-Marktplatz auf Microservices", meta: "Studienprojekt · 2025", bullets: [
+          "E-Commerce-Plattform zum Kaufen und Verkaufen von Dienstleistungen aus <b>8 Node.js/TypeScript-Microservices</b> (Auth, Nutzer, Angebote, Bestellungen, Bewertungen, Chat, Messaging, API-Gateway).",
+          "Asynchrone Kommunikation über <b>RabbitMQ</b>; eigene Jenkins-CI/CD-Pipeline je Service; Deployment auf <b>Kubernetes</b> (Minikube und AWS) mit Elasticsearch- und APM-Monitoring.",
+        ]},
+      ],
+      jobs: [
+        { title: "Customer Support Specialist (Freelancer)", org: "Contorion GmbH · Remote", date: "Nov. 2025 – heute", line: "Bestell-, Retouren- und Zahlungsprozesse für einen deutschen Onlinehändler für Profiwerkzeug (Klarna, Billie, Payone); Abstimmung mit Lagern und Herstellern."},
+        { title: "Customer Support Specialist", org: "MH Handel GmbH · Remote", date: "Feb. 2024 – Sep. 2025", line: "Auftrags- und Retourenabwicklung über Amazon, OTTO und XXXLutz; Sendungsverfolgung mit Logistikpartnern; Ticket-Dokumentation in Jira."},
+      ],
+      edu: { title: "Bachelor of Science in Informatik", org: "Universität Prizren „Ukshin Hoti“, Kosovo", date: "2021 – 2025", grade: "Note: 8,45 / 10", thesis: "Bachelorarbeit: Entwicklung einer E-Commerce-Webanwendung mit Node.js — Microservice-Architektur, RabbitMQ, CI/CD mit Jenkins, Kubernetes-Deployment." },
+      langs: [["Albanisch", "Muttersprache"], ["Deutsch", "Fließend"], ["Englisch", "Fließend"]],
+      more: [["Goethe-Zertifikat Deutsch B2", "Goethe-Institut, 2018"], ["Führerschein", "Klasse B"], ["Arbeitsweise", "Erfahren im Remote-Arbeiten"]],
+      pdf: "pdf/Engjell-Mustafa-Lebenslauf-DE.pdf",
+    },
+
+    /* ============================== SHQIP ============================== */
+    sq: {
+      title: "Engjëll Mustafa — CV",
+      role: "Zhvillues Softueri · Backend & Full-Stack",
+      stack: "B.Sc. Shkenca Kompjuterike · Go · Python · TypeScript",
+      location: "Dragash, Kosovë · Remote",
+      sec: { profile: "Profili", skills: "Aftësitë teknike", projects: "Projektet", experience: "Përvojë tjetër pune", education: "Arsimimi", languages: "Gjuhët", more: "Certifikata & të tjera" },
+      profile: "Zhvillues softueri me B.Sc. në Shkenca Kompjuterike (nota 8,45/10), i fokusuar në zhvillimin backend dhe full-stack me Go, Python dhe TypeScript. Projektoj dhe ndërtoj sisteme të plota e-commerce — mikroshërbime të drejtuara nga ngjarjet me Kafka dhe Kubernetes, procese transaksionale checkout-i dhe pagesash, si dhe analiza të dhënash me DuckDB — dhe dokumentoj vendimet arkitekturore pas tyre. Të gjitha projektet janë publike në GitHub. Kërkoj një pozitë junior në zhvillimin backend ose full-stack.",
+      skills: [
+        ["Gjuhët programuese", "Go, Python, TypeScript, JavaScript, SQL"],
+        ["Backend & arkitekturë", "REST API, gRPC, mikroshërbime, monolit modular, arkitekturë e drejtuar nga ngjarjet (Kafka, RabbitMQ), transactional outbox/inbox, saga, idempotencë"],
+        ["Të dhënat", "PostgreSQL, Redis, DuckDB, Elasticsearch; analizë të dhënash dhe zbulim anomalish"],
+        ["Frontend", "React, Next.js, Vite, HTML, CSS"],
+        ["DevOps & operime", "Docker, Docker Compose, Kubernetes, Helm, Jenkins, GitHub Actions (CI/CD), Prometheus, Grafana"],
+        ["Siguri & cilësi", "Argon2id, OAuth 2.0 / social login, mbrojtje CSRF, PostgreSQL row-level security, rate limiting, teste të automatizuara"],
+        ["Integrime & mjete", "Stripe, Shopify API, Google Gemini API, Git, GitHub, Jira"],
+      ],
+      projectsNote: "Të gjitha projektet janë publike në GitHub, me kod burimor të plotë dhe dokumentim.",
+      source: "Kodi burimor ↗",
+      projects: [
+        { key: "shopclass", name: "ShopClass", sub: "Platformë tregu e drejtuar nga ngjarjet", meta: "Projekt personal · 2026", bullets: [
+          "Projektova një treg online shqip si <b>20 shërbime Go që vendosen në mënyrë të pavarur</b> (katalog, shportë, checkout, porosi, pagesa, inventar, mashtrime, fatura, dërgesa, …), secili me bazën e vet PostgreSQL.",
+          "Komunikim i besueshëm me <b>Kafka, transactional outbox/inbox dhe konsumatorë idempotentë</b>; checkout-i funksionon si saga mes shërbimeve, në vend të një transaksioni të shpërndarë.",
+          "Rakordim i webhook-ëve të pagesave (përfshirë pagesën në dorëzim), rregulla të shpjegueshme kundër mashtrimit me radhë rishikimi për administratorët dhe hyrje e sigurt (Argon2id, Google/Apple/Facebook) pas një API gateway me rate limiting.",
+          "Vendosur me Docker Compose, manifeste Kubernetes, Helm chart, CI me GitHub Actions dhe monitorim me Prometheus; dyqani në Next.js.",
+        ]},
+        { key: "mitte", name: "MITTE", sub: "Treg online gjerman me shumë kategori", meta: "Projekt personal · 2026", bullets: [
+          "<b>Monolit modular</b> në Go me kufij ports-and-adapters: dyqani, llogaritë e klientëve, shporta, promocionet dhe një sistem i brendshëm për menaxhimin e porosive (OMS).",
+          "Checkout transaksional me bllokim stoku kundër mbishitjes, çelësa idempotence dhe <b>Stripe Checkout me webhook</b>; ngjarjet e porosive dërgohen në Kafka përmes outbox.",
+          "<b>Asistent blerjesh me AI</b> që përdor function calling të Google Gemini mbi katalogun aktual, me kalim automatik te kërkimi në katalog në rast dështimi.",
+          "Siguri dhe operime: mbrojtje CSRF, Argon2id, kufizime kërkesash, health checks, Prometheus/Grafana dhe CI/CD me GitHub Actions.",
+        ]},
+        { key: "bi", name: "BI Agent", sub: "Analizë e-commerce e bazuar në fakte", meta: "Projekt personal · 2026", bullets: [
+          "Zbulon ndryshime të pazakonta në shitje me <b>zbulim statistikor të anomalive (MAD)</b> dhe teston hipoteza me SQL vetëm-lexim, me kufij për hapa, kohë dhe kosto.",
+          "Gjeneron raporte të lidhura me prova, me supozime dhe kufizime të qarta të të dhënave; eksport në JSON/CSV dhe import i dataset-it publik Olist.",
+          "Modalitet cloud me Supabase Auth, <b>ndarje të klientëve përmes row-level security</b> dhe integrim Shopify OAuth/webhook; i testuar me pytest, suitë vlerësimi dhe CI.",
+        ]},
+        { key: "thesis", name: "Punimi i diplomës", sub: "Treg shërbimesh mbi mikroshërbime", meta: "Projekt universitar · 2025", bullets: [
+          "Platformë e-commerce për blerjen dhe shitjen e shërbimeve, e ndërtuar si <b>8 mikroshërbime Node.js/TypeScript</b> (autentikim, përdorues, oferta, porosi, vlerësime, chat, mesazhe, API gateway).",
+          "Komunikim asinkron përmes <b>RabbitMQ</b>; pipeline CI/CD me Jenkins për çdo shërbim; vendosje në <b>Kubernetes</b> (Minikube dhe AWS) me monitorim Elasticsearch dhe APM.",
+        ]},
+      ],
+      jobs: [
+        { title: "Customer Support Specialist (Freelancer)", org: "Contorion GmbH · Remote", date: "Nëntor 2025 – sot", line: "Procese porosish, kthimesh dhe pagesash për një shitës online gjerman të veglave profesionale (Klarna, Billie, Payone); koordinim me magazina dhe prodhues."},
+        { title: "Customer Support Specialist", org: "MH Handel GmbH · Remote", date: "Shkurt 2024 – Shtator 2025", line: "Përpunim porosish dhe kthimesh në Amazon, OTTO dhe XXXLutz; ndjekje dërgesash me partnerët logjistikë; dokumentim tiketash në Jira."},
+      ],
+      edu: { title: "Bachelor në Shkenca Kompjuterike", org: "Universiteti i Prizrenit „Ukshin Hoti“, Kosovë", date: "2021 – 2025", grade: "Nota mesatare: 8,45 / 10", thesis: "Punimi i diplomës: Zhvillimi i një aplikacioni web e-commerce me Node.js — arkitekturë mikroshërbimesh, RabbitMQ, CI/CD me Jenkins, vendosje në Kubernetes." },
+      langs: [["Shqip", "Gjuhë amtare"], ["Gjermanisht", "Rrjedhshëm"], ["Anglisht", "Rrjedhshëm"]],
+      more: [["Goethe-Zertifikat Deutsch B2", "Goethe-Institut, 2018"], ["Patentë shoferi", "Kategoria B"], ["Mënyra e punës", "Përvojë në punë në distancë"]],
+      pdf: "pdf/Engjell-Mustafa-CV-SQ.pdf",
+    },
+  };
+
+  const params = new URLSearchParams(location.search);
+  const lang = T[params.get("lang")] ? params.get("lang") : "en";
+  const t = T[lang];
+
+  const list = (items) => `<ul>${items.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+  const tech = (keys) => `<div class="tech">${keys.map((k) => `<span>${k}</span>`).join("")}</div>`;
+
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.getElementById("pdf-link").href = t.pdf;
+  document.querySelectorAll("[data-lang]").forEach((a) => a.setAttribute("aria-current", String(a.dataset.lang === lang)));
+
+  document.getElementById("cv").innerHTML = `
+    <header class="head">
+      <div>
+        <h1>Engjëll Mustafa</h1>
+        <p class="role">${t.role}</p>
+        <p class="stack">${t.stack}</p>
+      </div>
+      <ul class="contact">
+        <li>${t.location}</li>
+        <li><a href="tel:+38349363682">+383 49 363 682</a></li>
+        <li><a href="mailto:engjellm2000@gmail.com"><b>engjellm2000@gmail.com</b></a></li>
+        <li><a href="https://engjellm2000.github.io/?lang=${lang}"><b>engjellm2000.github.io</b></a></li>
+        <li><a href="${GH}">github.com/<b>engjellm2000</b></a></li>
+        <li><a href="https://www.linkedin.com/in/engjell-mustafa">linkedin.com/in/<b>engjell-mustafa</b></a></li>
+      </ul>
+    </header>
+
+    <section class="profile">
+      <h2>${t.sec.profile}</h2>
+      <p>${t.profile}</p>
+    </section>
+
+    <section>
+      <h2>${t.sec.skills}</h2>
+      <dl class="skills">${t.skills.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    </section>
+
+    <section>
+      <h2>${t.sec.projects}</h2>
+      <p class="note">${t.projectsNote}</p>
+      ${t.projects.map((p) => `
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">${p.name} <span>— ${p.sub}</span></h3>
+            <div class="entry-meta">${p.meta} · <a href="${REPO[p.key]}">${t.source}</a></div>
+          </div>
+          ${tech(TECH[p.key])}
+          ${list(p.bullets)}
+        </article>`).join("")}
+    </section>
+
+
+    <section>
+      <h2>${t.sec.education}</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">${t.edu.title} <span>— ${t.edu.org}</span></h3>
+          <div class="entry-meta">${t.edu.date}</div>
+        </div>
+        <p class="sub"><b>${t.edu.grade}</b></p>
+        <p class="sub">${t.edu.thesis}</p>
+      </article>
+    </section>
+    <section>
+      <h2>${t.sec.experience}</h2>
+      ${t.jobs.map((j) => `
+        <article class="entry entry-compact">
+          <div class="entry-head">
+            <h3 class="entry-title">${j.title} <span>— ${j.org}</span></h3>
+            <div class="entry-meta">${j.date}</div>
+          </div>
+          <p class="sub">${j.line}</p>
+        </article>`).join("")}
+    </section>
+
+    <div class="split">
+      <section>
+        <h2>${t.sec.languages}</h2>
+        <ul class="plain">${t.langs.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>
+      </section>
+      <section>
+        <h2>${t.sec.more}</h2>
+        <ul class="plain">${t.more.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("")}</ul>
+      </section>
+    </div>
+  `;
+  </script>
+</body>
+</html>

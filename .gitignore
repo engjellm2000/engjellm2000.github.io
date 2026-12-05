@@ -1,0 +1,4 @@
+# local screenshots and tooling
+/*.png
+.claude/
+node_modules/
