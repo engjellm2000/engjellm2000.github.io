@@ -11,6 +11,11 @@ const types = {
   ".js": "text/javascript; charset=utf-8",
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
+  ".png": "image/png",
+  ".csv": "text/csv; charset=utf-8",
+  ".sql": "text/plain; charset=utf-8",
+  ".bpmn": "application/xml; charset=utf-8",
+  ".py": "text/plain; charset=utf-8",
 };
 
 http.createServer((request, response) => {
@@ -22,7 +27,7 @@ http.createServer((request, response) => {
     return;
   }
 
-  const requestPath = pathname === "/" ? "/index.html" : pathname;
+  const requestPath = pathname.endsWith("/") ? pathname + "index.html" : pathname;
   const filePath = path.resolve(root, "." + requestPath);
 
   if (!filePath.startsWith(root)) {

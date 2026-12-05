@@ -1,0 +1,212 @@
+{
+  "kpi_overview": [
+    {
+      "returns": 6089,
+      "orders": 81976,
+      "return_rate_pct": 7.4,
+      "avg_days_to_refund": 15.2,
+      "avg_internal_days": 9.0,
+      "pct_over_14_days": 52.4,
+      "contacts_per_return": 0.87,
+      "contacts_total": 5321
+    }
+  ],
+  "steps": [
+    {
+      "label": 2.3,
+      "transit": 3.9,
+      "inspection": 4.6,
+      "refund": 4.5
+    }
+  ],
+  "by_month": [
+    {
+      "month": "2026-01",
+      "returns": 523,
+      "avg_days": 17.7,
+      "avg_inspection": 7.2
+    },
+    {
+      "month": "2026-02",
+      "returns": 409,
+      "avg_days": 15.1,
+      "avg_inspection": 4.6
+    },
+    {
+      "month": "2026-03",
+      "returns": 450,
+      "avg_days": 13.9,
+      "avg_inspection": 3.4
+    },
+    {
+      "month": "2026-04",
+      "returns": 491,
+      "avg_days": 14.0,
+      "avg_inspection": 3.5
+    },
+    {
+      "month": "2026-05",
+      "returns": 536,
+      "avg_days": 14.0,
+      "avg_inspection": 3.4
+    },
+    {
+      "month": "2026-06",
+      "returns": 478,
+      "avg_days": 14.2,
+      "avg_inspection": 3.3
+    },
+    {
+      "month": "2026-07",
+      "returns": 448,
+      "avg_days": 14.4,
+      "avg_inspection": 3.5
+    },
+    {
+      "month": "2026-08",
+      "returns": 430,
+      "avg_days": 14.4,
+      "avg_inspection": 3.5
+    },
+    {
+      "month": "2026-09",
+      "returns": 478,
+      "avg_days": 14.2,
+      "avg_inspection": 3.4
+    },
+    {
+      "month": "2026-10",
+      "returns": 467,
+      "avg_days": 14.6,
+      "avg_inspection": 3.9
+    },
+    {
+      "month": "2026-11",
+      "returns": 649,
+      "avg_days": 16.2,
+      "avg_inspection": 5.4
+    },
+    {
+      "month": "2026-12",
+      "returns": 730,
+      "avg_days": 17.7,
+      "avg_inspection": 7.3
+    }
+  ],
+  "reasons": [
+    {
+      "reason": "Gefällt nicht / passt nicht",
+      "n": 1989,
+      "pct": 32.7
+    },
+    {
+      "reason": "Defekt / beschädigt",
+      "n": 1235,
+      "pct": 20.3
+    },
+    {
+      "reason": "Beschreibung ungenau",
+      "n": 1156,
+      "pct": 19.0
+    },
+    {
+      "reason": "Falscher Artikel geliefert",
+      "n": 767,
+      "pct": 12.6
+    },
+    {
+      "reason": "Lieferung zu spät",
+      "n": 509,
+      "pct": 8.4
+    },
+    {
+      "reason": "Anderswo günstiger",
+      "n": 433,
+      "pct": 7.1
+    }
+  ],
+  "rate_by_category": [
+    {
+      "category": "Elektrowerkzeug",
+      "return_rate_pct": 9.8
+    },
+    {
+      "category": "Garten",
+      "return_rate_pct": 8.6
+    },
+    {
+      "category": "Haushalt",
+      "return_rate_pct": 7.5
+    },
+    {
+      "category": "Handwerkzeug",
+      "return_rate_pct": 5.5
+    },
+    {
+      "category": "Zubehör",
+      "return_rate_pct": 4.3
+    }
+  ],
+  "contacts_by_bucket": [
+    {
+      "bucket": "1 | bis 7 Tage",
+      "returns": 113,
+      "contacts_per_return": 0.04
+    },
+    {
+      "bucket": "2 | 8-14 Tage",
+      "returns": 2787,
+      "contacts_per_return": 0.5
+    },
+    {
+      "bucket": "3 | 15-21 Tage",
+      "returns": 2636,
+      "contacts_per_return": 1.1
+    },
+    {
+      "bucket": "4 | über 21 Tage",
+      "returns": 553,
+      "contacts_per_return": 1.81
+    }
+  ],
+  "weekday_refunds": [
+    {
+      "weekday": "5",
+      "n": 6089
+    }
+  ],
+  "defects_by_category": [
+    {
+      "category": "Elektrowerkzeug",
+      "pct_defect": 29.4
+    },
+    {
+      "category": "Garten",
+      "pct_defect": 19.6
+    },
+    {
+      "category": "Handwerkzeug",
+      "pct_defect": 15.4
+    },
+    {
+      "category": "Haushalt",
+      "pct_defect": 14.5
+    },
+    {
+      "category": "Zubehör",
+      "pct_defect": 9.3
+    }
+  ],
+  "soll_model": {
+    "avg_days_to_refund": 5.9,
+    "pct_over_14_days": 0.0,
+    "expected_contacts_total": 477,
+    "contacts_reduction_pct": 91.0
+  },
+  "quickwin_model": {
+    "avg_days_to_refund": 11.7,
+    "pct_over_14_days": 19.2,
+    "expected_contacts_total": 3208,
+    "contacts_reduction_pct": 40.0
+  }
+}

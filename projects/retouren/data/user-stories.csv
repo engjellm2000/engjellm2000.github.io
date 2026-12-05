@@ -1,0 +1,58 @@
+Issue Type,Summary,Description,Priority,Labels
+Story,US-01 Retoure online anmelden,"Als Kunde möchte ich meine Retoure selbst online anmelden, damit ich nicht auf eine Antwort per E-Mail warten muss.
+
+Akzeptanzkriterien:
+- Gegeben eine Bestellung innerhalb der Rückgabefrist, wenn ich Artikel und Grund auswähle und absende, dann erhalte ich sofort einen QR-Code und eine Bestätigungs-E-Mail.
+- Gegeben die Frist ist abgelaufen oder der Artikel ist von der Rückgabe ausgeschlossen, dann sehe ich eine verständliche Begründung und eine Kontaktmöglichkeit.
+- Der Retourengrund ist ein Pflichtfeld mit fester Auswahlliste.",Highest,retourenportal;must
+Story,US-02 Retourenstatus verfolgen,"Als Kunde möchte ich jederzeit den Status meiner Retoure sehen, damit ich nicht beim Kundenservice nachfragen muss.
+
+Akzeptanzkriterien:
+- Bei jedem Statuswechsel (angemeldet, unterwegs, eingegangen, geprüft, erstattet) erhalte ich innerhalb von 15 Minuten eine E-Mail.
+- Im Kundenkonto sehe ich den aktuellen Status mit Datum.
+- Die Erstattungs-E-Mail nennt Betrag und Zahlungsart.",Highest,retourenportal;must
+Story,US-03 Paket per Scan zuordnen,"Als Mitarbeiter in der Retourenannahme möchte ich ein Paket per Scan zuordnen, damit ich keine Bestellungen mehr manuell suchen muss.
+
+Akzeptanzkriterien:
+- Nach dem Scan des QR-Codes sehe ich innerhalb von 2 Sekunden Bestellung, Artikel und Retourengrund.
+- Der Status wechselt automatisch auf „eingegangen“.
+- Unbekannte oder fehlende Codes landen im Klärfach und erzeugen eine Aufgabe für den Kundenservice.",Highest,lager;must
+Story,US-04 Ware nach Prüfregeln bewerten,"Als Mitarbeiter in der Retourenannahme möchte ich die Ware nach festen Prüfregeln bewerten, damit Entscheidungen einheitlich und nachvollziehbar sind.
+
+Akzeptanzkriterien:
+- Zustandsklasse A (wie neu), B (Gebrauchsspuren) oder C (beschädigt/unvollständig) ist ein Pflichtfeld.
+- Bei B und C sind ein Foto und ein Kommentar Pflicht.
+- Das Prüfergebnis wird im System gespeichert, nicht in einer separaten Liste.",Highest,lager;must
+Story,US-05 Automatische Erstattung,"Als Buchhaltung möchte ich, dass Erstattungen für Zustandsklasse A automatisch ausgelöst werden, damit Kunden schnell ihr Geld erhalten und wir weniger manuell buchen.
+
+Akzeptanzkriterien:
+- Erstattungen laufen täglich über die Schnittstelle des jeweiligen Zahlungsanbieters.
+- Die Erstattung erfolgt über dasselbe Zahlungsmittel wie die Bezahlung.
+- Eine Erstattung wird nie doppelt ausgelöst (idempotent), auch bei Wiederholungen.
+- Fehlgeschlagene Erstattungen landen in einer Fehler-Queue und lösen eine Benachrichtigung aus.",Highest,zahlung;must
+Story,US-06 Ausnahmen-Queue für den Kundenservice,"Als Kundenservice möchte ich nur noch Ausnahmen bearbeiten (Zustand B/C, fehlgeschlagene Erstattungen, unbekannte Pakete), damit ich mich auf die schwierigen Fälle konzentrieren kann.
+
+Akzeptanzkriterien:
+- Die Queue zeigt Fall, Grund der Ausnahme, Fotos und Fristablauf.
+- Fälle sind nach Fristablauf sortiert.
+- Eine Entscheidung (volle Erstattung, Teilerstattung, Ablehnung) löst den nächsten Schritt automatisch aus.",High,kundenservice;should
+Story,US-07 KPI-Dashboard Retouren,"Als Teamleitung Retouren möchte ich die Durchlaufzeit je Prozessschritt sehen, damit ich Engpässe früh erkenne und Kapazitäten planen kann.
+
+Akzeptanzkriterien:
+- Das Dashboard zeigt Retourenquote, Durchlaufzeit je Schritt, Anteil über 14 Tage und Retourengründe.
+- Filter nach Zeitraum, Kanal und Kategorie.
+- Daten werden mindestens täglich aktualisiert.",High,reporting;should
+Story,US-08 Retourengründe je Artikel,"Als Einkauf und Content-Team möchte ich Retourengründe je Artikel sehen, damit wir ungenaue Beschreibungen und Qualitätsprobleme gezielt beheben.
+
+Akzeptanzkriterien:
+- Auswertung je Artikel mit Anzahl, Quote und Gründen.
+- Artikel mit auffällig vielen Gründen „Beschreibung ungenau“ oder „Defekt“ werden markiert.
+- Export als CSV.",Medium,reporting;could
+Story,US-09 Sofort-Erstattung bei Carrier-Scan,"Als Kunde mit kleinem Bestellwert möchte ich mein Geld schon erhalten, sobald das Paket beim Versanddienstleister abgegeben ist.
+
+Akzeptanzkriterien:
+- Nur für Bestellwerte unter 50 € und Kunden ohne Auffälligkeiten (Regel konfigurierbar).
+- Die Prüfung im Lager findet nachgelagert statt; Abweichungen werden über den Kundenservice geklärt.",Medium,zahlung;could
+Story,US-10 Umtausch statt Erstattung,"Als Kunde möchte ich einen Artikel direkt umtauschen können.
+
+Nicht Teil dieses Releases (Won't have this time), da es Lagerreservierung und Neuversand erfordert.",Low,backlog;wont

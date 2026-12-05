@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_IST" targetNamespace="https://engjellm2000.github.io/projects/retouren" exporter="generate_bpmn.py" exporterVersion="1.0">
+  <bpmn:collaboration id="Collab_IST"><bpmn:participant id="Pool_IST" name="Hauswerk Versand GmbH (fiktiv) · IST" processRef="Process_IST" /></bpmn:collaboration>
+  <bpmn:process id="Process_IST" name="Retourenprozess IST" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_IST">
+      <bpmn:lane id="Lane_kunde" name="Kunde">
+        <bpmn:flowNodeRef>I_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_mail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_ship</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ks" name="Kundenservice">
+        <bpmn:flowNodeRef>I_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_label</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_partial</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lager" name="Lager / Retouren">
+        <bpmn:flowNodeRef>I_recv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_assign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_inspect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_gw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_excel</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_bh" name="Buchhaltung">
+        <bpmn:flowNodeRef>I_timer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_refund</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>I_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="I_start" name="Rückgabe gewünscht">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="I_mail" name="Retoure per E-Mail anfragen">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="I_check" name="E-Mail lesen, Bestellung suchen">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="I_label" name="Retourenschein als PDF senden">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:task id="I_ship" name="Label drucken, Paket versenden">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="I_recv" name="Paket eingegangen">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Msg_I_recv" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="I_assign" name="Paket manuell zuordnen">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="I_inspect" name="Ware prüfen (Warteschlange)">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="I_gw" name="Ware in Ordnung?">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="I_excel" name="Ergebnis in Excel eintragen">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="I_partial" name="Teilgutschrift per E-Mail klären">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="I_timer" name="Erstattungslauf (freitags)">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="Timer_I_timer"><bpmn:timeCycle>R/2026-01-02T10:00:00/P7D</bpmn:timeCycle></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="I_refund" name="Erstattung manuell im Portal">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="I_end" name="Erstattung erfolgt">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="I_start" targetRef="I_mail" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="I_mail" targetRef="I_check" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="I_check" targetRef="I_label" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="I_label" targetRef="I_ship" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="I_ship" targetRef="I_recv" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="I_recv" targetRef="I_assign" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="I_assign" targetRef="I_inspect" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="I_inspect" targetRef="I_gw" />
+    <bpmn:sequenceFlow id="Flow_9" name="ja" sourceRef="I_gw" targetRef="I_excel" />
+    <bpmn:sequenceFlow id="Flow_10" name="nein" sourceRef="I_gw" targetRef="I_partial" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="I_excel" targetRef="I_timer" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="I_partial" targetRef="I_timer" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="I_timer" targetRef="I_refund" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="I_refund" targetRef="I_end" />
+    <bpmn:textAnnotation id="Note_I_check"><bpmn:text>Ø 2,3 Tage bis zum Label</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_I_check" sourceRef="I_check" targetRef="Note_I_check" />
+    <bpmn:textAnnotation id="Note_I_inspect"><bpmn:text>Ø 4,6 Tage, Dez./Jan. über 7 Tage</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_I_inspect" sourceRef="I_inspect" targetRef="Note_I_inspect" />
+    <bpmn:textAnnotation id="Note_I_timer"><bpmn:text>Ø 4,5 Tage Wartezeit</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_I_timer" sourceRef="I_timer" targetRef="Note_I_timer" />
+    <bpmn:textAnnotation id="Note_I_wismr"><bpmn:text>Keine Statusinfo: 0,87 Nachfragen je Retoure</bpmn:text></bpmn:textAnnotation>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_IST"><bpmndi:BPMNPlane id="Plane_IST" bpmnElement="Collab_IST">
+    <bpmndi:BPMNShape id="Pool_IST_di" bpmnElement="Pool_IST" isHorizontal="true"><dc:Bounds x="0" y="0" width="1918" height="520" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_kunde_di" bpmnElement="Lane_kunde" isHorizontal="true"><dc:Bounds x="34" y="0" width="1884" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_ks_di" bpmnElement="Lane_ks" isHorizontal="true"><dc:Bounds x="34" y="130" width="1884" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_lager_di" bpmnElement="Lane_lager" isHorizontal="true"><dc:Bounds x="34" y="260" width="1884" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_bh_di" bpmnElement="Lane_bh" isHorizontal="true"><dc:Bounds x="34" y="390" width="1884" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_start_di" bpmnElement="I_start"><dc:Bounds x="130" y="47" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_mail_di" bpmnElement="I_mail"><dc:Bounds x="232" y="32" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_check_di" bpmnElement="I_check"><dc:Bounds x="372" y="162" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Note_I_check_di" bpmnElement="Note_I_check"><dc:Bounds x="372" y="258" width="150" height="40" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Assoc_I_check_di" bpmnElement="Assoc_I_check"><di:waypoint x="428" y="228" /><di:waypoint x="428" y="258" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="I_label_di" bpmnElement="I_label"><dc:Bounds x="512" y="162" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_ship_di" bpmnElement="I_ship"><dc:Bounds x="652" y="32" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_recv_di" bpmnElement="I_recv"><dc:Bounds x="830" y="307" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_assign_di" bpmnElement="I_assign"><dc:Bounds x="932" y="292" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_inspect_di" bpmnElement="I_inspect"><dc:Bounds x="1072" y="292" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Note_I_inspect_di" bpmnElement="Note_I_inspect"><dc:Bounds x="1072" y="388" width="150" height="40" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Assoc_I_inspect_di" bpmnElement="Assoc_I_inspect"><di:waypoint x="1128" y="358" /><di:waypoint x="1128" y="388" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="I_gw_di" bpmnElement="I_gw" isMarkerVisible="true"><dc:Bounds x="1245" y="302" width="46" height="46" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_excel_di" bpmnElement="I_excel"><dc:Bounds x="1352" y="292" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_partial_di" bpmnElement="I_partial"><dc:Bounds x="1352" y="162" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_timer_di" bpmnElement="I_timer"><dc:Bounds x="1530" y="437" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Note_I_timer_di" bpmnElement="Note_I_timer"><dc:Bounds x="1530" y="503" width="150" height="40" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Assoc_I_timer_di" bpmnElement="Assoc_I_timer"><di:waypoint x="1548" y="473" /><di:waypoint x="1548" y="503" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNShape id="I_refund_di" bpmnElement="I_refund"><dc:Bounds x="1632" y="422" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="I_end_di" bpmnElement="I_end"><dc:Bounds x="1810" y="437" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Note_I_wismr_di" bpmnElement="Note_I_wismr"><dc:Bounds x="1348" y="39" width="120" height="52" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="166" y="65" /><di:waypoint x="232" y="65" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="344" y="65" /><di:waypoint x="356" y="65" /><di:waypoint x="356" y="195" /><di:waypoint x="372" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="484" y="195" /><di:waypoint x="512" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="624" y="195" /><di:waypoint x="636" y="195" /><di:waypoint x="636" y="65" /><di:waypoint x="652" y="65" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="764" y="65" /><di:waypoint x="814" y="65" /><di:waypoint x="814" y="325" /><di:waypoint x="830" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="866" y="325" /><di:waypoint x="932" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="1044" y="325" /><di:waypoint x="1072" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1184" y="325" /><di:waypoint x="1245" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1291" y="325" /><di:waypoint x="1352" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1268" y="302" /><di:waypoint x="1268" y="195" /><di:waypoint x="1352" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1464" y="325" /><di:waypoint x="1514" y="325" /><di:waypoint x="1514" y="455" /><di:waypoint x="1530" y="455" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1464" y="195" /><di:waypoint x="1514" y="195" /><di:waypoint x="1514" y="455" /><di:waypoint x="1530" y="455" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="1566" y="455" /><di:waypoint x="1632" y="455" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1744" y="455" /><di:waypoint x="1810" y="455" /></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Retourenprozess im Online-Handel — Business-Analyse · Engjëll Mustafa</title>
+    <meta name="description" content="Business-Analyse-Fallstudie: Ist-/Soll-Prozess in BPMN 2.0, Datenanalyse mit SQL, Ursachenanalyse, Anforderungen und User Stories für einen schnelleren Retourenprozess." />
+    <meta name="author" content="Engjëll Mustafa" />
+    <meta property="og:title" content="Retourenprozess im Online-Handel — Business-Analyse" />
+    <meta property="og:description" content="BPMN, SQL-Analyse, User Stories: von 15,2 auf 5,9 Tage bis zur Erstattung (Modellrechnung, synthetische Daten)." />
+    <meta property="og:image" content="https://engjellm2000.github.io/assets/og-image.png" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="case.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header is-scrolled">
+      <div class="container header-inner">
+        <a class="brand" href="../../?lang=de">
+          <span class="brand-mark" aria-hidden="true">EM</span>
+          <span class="brand-name">Engjëll Mustafa</span>
+        </a>
+        <a class="back-link" href="../../?lang=de#work">← Zurück zum Portfolio</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================== HERO ============================== -->
+      <section class="case-hero">
+        <div class="container">
+          <p class="kicker">Business-Analyse · Fallstudie</p>
+          <h1>Retourenprozess im Online-Handel</h1>
+          <p class="lead">
+            Wie lange wartet ein Kunde auf sein Geld, und warum? Ich habe den Retourenprozess eines fiktiven
+            Online-Händlers aufgenommen, mit Daten analysiert und einen Soll-Prozess mit Anforderungen und
+            User Stories entworfen. Ziel: schneller erstatten, weniger Nachfragen, weniger Handarbeit.
+          </p>
+
+          <dl class="case-meta">
+            <div><dt>Rolle</dt><dd>Business Analyst (eigene Fallstudie)</dd></div>
+            <div><dt>Methoden</dt><dd>BPMN 2.0, Stakeholder-Analyse, 5-Why, MoSCoW, User Stories, KPI-Analyse</dd></div>
+            <div><dt>Werkzeuge</dt><dd>SQL (SQLite), Python, BPMN 2.0 XML, Jira-Import (CSV)</dd></div>
+            <div><dt>Daten</dt><dd>synthetisch, 81.976 Bestellungen, 6.089 Retouren (2026)</dd></div>
+          </dl>
+
+          <p class="disclaimer" role="note">
+            <strong>Hinweis:</strong> „Hauswerk Versand GmbH“ ist ein fiktives Unternehmen. Alle Daten sind synthetisch
+            erzeugt und bilden typische Muster eines manuellen Retourenprozesses nach. Generator, SQL-Abfragen und
+            Rohdaten liegen offen im <a href="https://github.com/engjellm2000/engjellm2000.github.io/tree/main/projects/retouren" target="_blank" rel="noreferrer">Repository</a>.
+          </p>
+
+          <div class="result-grid" aria-label="Ergebnisse auf einen Blick">
+            <div class="result">
+              <p class="result-label">Ø Tage bis zur Erstattung</p>
+              <p class="result-value">15,2 <span>→</span> 5,9</p>
+              <p class="result-note">Ist → Soll (Modellrechnung)</p>
+            </div>
+            <div class="result">
+              <p class="result-label">Erstattungen nach mehr als 14 Tagen</p>
+              <p class="result-value">52 % <span>→</span> 0 %</p>
+              <p class="result-note">Ist → Soll (Modellrechnung)</p>
+            </div>
+            <div class="result">
+              <p class="result-label">Kundennachfragen pro Jahr</p>
+              <p class="result-value">−40 %</p>
+              <p class="result-note">schon durch den Quick Win „täglich erstatten“</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container case-layout">
+        <nav class="toc" aria-label="Inhalt der Fallstudie">
+          <p>Inhalt</p>
+          <ol>
+            <li><a href="#ausgangslage">Ausgangslage &amp; Ziele</a></li>
+            <li><a href="#stakeholder">Stakeholder</a></li>
+            <li><a href="#ist">Ist-Prozess</a></li>
+            <li><a href="#daten">Datenanalyse</a></li>
+            <li><a href="#ursachen">Ursachenanalyse</a></li>
+            <li><a href="#soll">Soll-Prozess</a></li>
+            <li><a href="#anforderungen">Anforderungen</a></li>
+            <li><a href="#stories">User Stories</a></li>
+            <li><a href="#nutzen">Nutzen &amp; Roadmap</a></li>
+            <li><a href="#downloads">Downloads</a></li>
+          </ol>
+        </nav>
+
+        <div class="case-body">
+          <!-- 1 -->
+          <section id="ausgangslage" class="case-section">
+            <p class="step">01</p>
+            <h2>Ausgangslage &amp; Ziele</h2>
+            <p>
+              Die Hauswerk Versand GmbH verkauft Werkzeug, Garten- und Haushaltsartikel über den eigenen Shop und
+              über Marktplätze. Retouren werden per E-Mail angefragt, im Lager manuell zugeordnet, in einer
+              Excel-Liste dokumentiert und von der Buchhaltung einmal pro Woche erstattet.
+            </p>
+            <p>
+              Die Folgen: Kunden warten im Schnitt <strong>15,2 Tage</strong> auf ihr Geld, mehr als die Hälfte länger als
+              14 Tage, und fragen beim Kundenservice nach. Rund <strong>5.300 Nachfragen</strong> im Jahr binden Kapazität,
+              die für echte Klärungsfälle fehlt.
+            </p>
+            <h3>Ziele (SMART)</h3>
+            <ul class="goal-list">
+              <li><strong>Z1</strong> Durchlaufzeit von Anmeldung bis Erstattung von 15,2 auf <strong>≤ 7 Tage</strong> senken, innerhalb von 6 Monaten nach Einführung.</li>
+              <li><strong>Z2</strong> Interne Bearbeitungszeit (Wareneingang bis Erstattung) von 9,0 auf <strong>≤ 2 Werktage</strong> senken.</li>
+              <li><strong>Z3</strong> Nachfragen „Wo bleibt meine Erstattung?“ um <strong>mindestens 50 %</strong> reduzieren.</li>
+              <li><strong>Z4</strong> Vermeidbare Retouren (falscher Artikel, ungenaue Beschreibung) sichtbar machen und an Lager und Content-Team zurückmelden.</li>
+            </ul>
+            <p class="scope"><strong>Im Scope:</strong> Retouren aus Shop und Marktplatz, Anmeldung bis Erstattung. <strong>Nicht im Scope:</strong> Umtausch, Reparaturen, Wiederverkauf von B-Ware.</p>
+          </section>
+
+          <!-- 2 -->
+          <section id="stakeholder" class="case-section">
+            <p class="step">02</p>
+            <h2>Stakeholder</h2>
+            <p>Wer ist beteiligt, was ist ihnen wichtig, und wie stark beeinflussen sie die Lösung?</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Stakeholder</th><th scope="col">Interesse</th><th scope="col">Einfluss</th><th scope="col">Einbindung</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Kunden</th><td>Schnelle Erstattung, einfache Rücksendung, Transparenz</td><td>hoch (Bewertungen, Wiederkauf)</td><td>Umfrage, Usability-Test des Portals</td></tr>
+                  <tr><th scope="row">Kundenservice</th><td>Weniger Routineanfragen, klare Ausnahmefälle</td><td>mittel</td><td>Interviews, Workshop Ausnahmeregeln</td></tr>
+                  <tr><th scope="row">Lager / Retourenannahme</th><td>Schnelle Zuordnung, einheitliche Prüfregeln</td><td>hoch</td><td>Prozessbegehung, Workshop Prüfregeln</td></tr>
+                  <tr><th scope="row">Buchhaltung</th><td>Korrekte, nachvollziehbare Erstattungen</td><td>hoch</td><td>Interview, Abnahme Erstattungsregeln</td></tr>
+                  <tr><th scope="row">IT / Shop-Team</th><td>Wartbare Lösung, saubere Schnittstellen</td><td>hoch</td><td>Technische Klärung, Aufwandsschätzung</td></tr>
+                  <tr><th scope="row">Einkauf / Content</th><td>Gründe für Retouren je Artikel</td><td>mittel</td><td>Reporting-Anforderungen</td></tr>
+                  <tr><th scope="row">Geschäftsführung</th><td>Kosten, Kundenzufriedenheit</td><td>sehr hoch</td><td>Business Case, Statusberichte</td></tr>
+                  <tr><th scope="row">Datenschutz</th><td>DSGVO-konforme Datenverarbeitung</td><td>mittel (Vetorecht)</td><td>Prüfung Datenflüsse, Auftragsverarbeitung</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3 -->
+          <section id="ist" class="case-section">
+            <p class="step">03</p>
+            <h2>Ist-Prozess</h2>
+            <p>Aufgenommen in BPMN 2.0. Die roten Markierungen zeigen die Schwachstellen.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="container wide">
+        <figure class="bpmn">
+          <div class="bpmn-scroll"><img src="bpmn/ist.svg" alt="BPMN-Diagramm des Ist-Prozesses mit vier Bahnen: Kunde, Kundenservice, Lager und Buchhaltung. Der Kunde fragt per E-Mail an, der Kundenservice sucht die Bestellung und sendet einen Retourenschein, das Lager ordnet das Paket manuell zu und prüft die Ware, die Buchhaltung erstattet in einem wöchentlichen Lauf manuell. Sieben Schwachstellen sind markiert." width="1912" height="522" loading="lazy" /></div>
+          <figcaption>Ist-Prozess in BPMN 2.0 · <a href="bpmn/ist.svg" target="_blank" rel="noopener">Vollbild</a> · <a href="bpmn/ist.bpmn" download>ist.bpmn herunterladen</a> (Camunda Modeler / bpmn.io)</figcaption>
+        </figure>
+      </div>
+
+      <div class="container case-layout">
+        <div class="toc-spacer" aria-hidden="true"></div>
+        <div class="case-body">
+          <ol class="pain-list">
+            <li><span class="pain">1</span><div><strong>Anfrage per E-Mail.</strong> Der Kundenservice sucht jede Bestellung manuell. Ø 2,3 Tage, bis der Kunde ein Label hat.</div></li>
+            <li><span class="pain">2</span><div><strong>Manuelle Zuordnung im Lager.</strong> Pakete ohne eindeutige Kennung müssen per Bestellnummer gesucht werden.</div></li>
+            <li><span class="pain">3</span><div><strong>Prüf-Warteschlange.</strong> Ø 4,6 Tage zwischen Wareneingang und Prüfung, im Dezember und Januar über 7 Tage.</div></li>
+            <li><span class="pain">4</span><div><strong>Medienbruch Excel.</strong> Prüfergebnisse stehen in einer Liste; niemand sieht den Status im System.</div></li>
+            <li><span class="pain">5</span><div><strong>Wöchentlicher Erstattungslauf.</strong> Geprüfte Retouren warten bis Freitag, Ø 4,5 Tage. 100 % aller Erstattungen fallen auf einen Freitag.</div></li>
+            <li><span class="pain">6</span><div><strong>Manuelle Erstattung.</strong> Jede Erstattung wird einzeln im Portal des jeweiligen Zahlungsanbieters ausgelöst.</div></li>
+            <li><span class="pain">7</span><div><strong>Keine Statusinformation.</strong> Kunden fragen nach: 0,87 Nachfragen pro Retoure, 5.321 im Jahr.</div></li>
+          </ol>
+
+          <!-- 4 -->
+          <section id="daten" class="case-section">
+            <p class="step">04</p>
+            <h2>Datenanalyse</h2>
+            <p>
+              Die Kennzahlen stammen aus SQL-Abfragen auf dem synthetischen Datensatz
+              (<a href="data/analysis.sql" target="_blank" rel="noopener">analysis.sql</a>). Das Dashboard rechnet live im Browser
+              und lässt sich nach Kanal und Kategorie filtern.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <!-- ============================== DASHBOARD ============================== -->
+      <div class="container wide">
+        <div class="dash viz-root" id="dashboard">
+          <div class="dash-filters" role="group" aria-label="Filter">
+            <label>Kanal
+              <select id="f-channel"><option value="">Alle Kanäle</option></select>
+            </label>
+            <label>Kategorie
+              <select id="f-category"><option value="">Alle Kategorien</option></select>
+            </label>
+            <p class="dash-note">Bestellmonate Jan.–Dez. 2026 · synthetische Daten</p>
+          </div>
+
+          <div class="tiles" id="tiles"></div>
+
+          <div class="dash-grid">
+            <section class="card card-wide">
+              <h3>Wo die Zeit verloren geht</h3>
+              <p class="card-sub">Ø Tage je Prozessschritt, von der Anmeldung bis zur Erstattung</p>
+              <div id="chart-steps"></div>
+            </section>
+            <section class="card card-wide">
+              <h3>Ø Tage bis zur Erstattung nach Bestellmonat</h3>
+              <p class="card-sub">Rückstau nach dem Weihnachtsgeschäft · Ziel ≤ 7 Tage</p>
+              <div id="chart-months"></div>
+            </section>
+            <section class="card">
+              <h3>Retourengründe</h3>
+              <p class="card-sub">Anteil an allen Retouren</p>
+              <div id="chart-reasons"></div>
+            </section>
+            <section class="card">
+              <h3>Nachfragen steigen mit der Wartezeit</h3>
+              <p class="card-sub">Ø Kundennachfragen je Retoure nach Dauer bis zur Erstattung</p>
+              <div id="chart-contacts"></div>
+            </section>
+            <section class="card card-wide">
+              <h3>Retourenquote nach Kategorie</h3>
+              <p class="card-sub">Retouren je 100 Bestellungen</p>
+              <div id="chart-rate"></div>
+            </section>
+          </div>
+
+          <details class="table-view">
+            <summary>Werte als Tabelle anzeigen</summary>
+            <div class="table-wrap" id="table-view"></div>
+          </details>
+          <div class="tooltip" id="tooltip" role="status" hidden></div>
+        </div>
+      </div>
+
+      <div class="container case-layout">
+        <div class="toc-spacer" aria-hidden="true"></div>
+        <div class="case-body">
+          <h3 class="after-dash">Erkenntnisse</h3>
+          <ul class="insights">
+            <li><strong>Drei Viertel der Wartezeit liegen im Haus.</strong> Label (2,3 Tage), Prüfung (4,6) und Erstattung (4,5) sind intern steuerbar: 11,4 von 15,2 Tagen. Nur Versand und Transport (3,9) liegen bei Kunde und Versanddienstleister.</li>
+            <li><strong>Der Erstattungslauf ist der schnellste Hebel.</strong> Allein durch tägliche statt wöchentliche Erstattung sinkt die Durchlaufzeit rechnerisch auf 11,7 Tage, ohne neue Software.</li>
+            <li><strong>Saisonaler Engpass.</strong> Im Dezember und Januar verdoppelt sich die Wartezeit bis zur Prüfung (über 7 statt rund 3,4 Tage).</li>
+            <li><strong>Wartezeit erzeugt Nachfragen.</strong> Bei bis zu 14 Tagen Wartezeit kommen im Schnitt 0,5 Nachfragen pro Retoure, bei mehr als drei Wochen 1,8.</li>
+            <li><strong>Knapp ein Drittel der Retouren ist vermeidbar.</strong> „Beschreibung ungenau“ (19,0 %) und „falscher Artikel“ (12,6 %) gehen auf Produktdaten und Kommissionierung zurück.</li>
+            <li><strong>Elektrowerkzeug fällt auf.</strong> Höchste Retourenquote (9,8 %) und 29 % davon wegen Defekten: ein Thema für Einkauf und Qualität.</li>
+          </ul>
+
+          <!-- 5 -->
+          <section id="ursachen" class="case-section">
+            <p class="step">05</p>
+            <h2>Ursachenanalyse</h2>
+            <p>Mit der 5-Why-Methode von den Symptomen zur eigentlichen Ursache:</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Symptom</th><th scope="col">Warum?</th><th scope="col">Ursache</th><th scope="col">Ansatz</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Lange Wartezeit auf die Erstattung</th><td>Geprüfte Retouren warten bis Freitag → die Buchhaltung bündelt Erstattungen → jede Erstattung ist Handarbeit im Zahlungsportal</td><td>Fehlende Schnittstelle zu den Zahlungsanbietern</td><td>Automatische Erstattung per API, täglich</td></tr>
+                  <tr><th scope="row">Rückstau vor der Prüfung</th><td>Zuordnung kostet Zeit → Pakete tragen keine eindeutige Kennung → der Retourenschein ist ein PDF ohne Code</td><td>Kein maschinenlesbarer Retourenbeleg</td><td>QR-Code je Retoure, Scan beim Wareneingang</td></tr>
+                  <tr><th scope="row">Uneinheitliche Prüfung</th><td>Jeder bewertet anders → es gibt keine Prüfregeln → Ergebnisse landen in Excel</td><td>Fehlender Standard und kein System</td><td>Prüfregeln A/B/C mit Pflichtfeldern</td></tr>
+                  <tr><th scope="row">Viele Nachfragen</th><td>Kunden kennen den Status nicht → Statusdaten existieren nur verteilt (E-Mail, Excel, Portal)</td><td>Kein durchgängiger Retourenstatus</td><td>Statusmodell mit automatischen E-Mails</td></tr>
+                  <tr><th scope="row">Vermeidbare Retouren</th><td>Gründe werden nicht ausgewertet → Gründe kommen als Freitext in E-Mails</td><td>Keine strukturierten Retourengründe</td><td>Pflichtfeld Grund, Auswertung je Artikel</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 6 -->
+          <section id="soll" class="case-section">
+            <p class="step">06</p>
+            <h2>Soll-Prozess</h2>
+            <p>
+              Der Kunde meldet die Retoure selbst an, das System prüft Frist und Anspruch, das Lager scannt statt sucht,
+              und Erstattungen laufen täglich automatisch. Der Kundenservice bearbeitet nur noch Ausnahmen.
+              Blau markiert sind neue oder geänderte Schritte; das Zahnrad steht für automatisierte Service-Tasks.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <div class="container wide">
+        <figure class="bpmn">
+          <div class="bpmn-scroll"><img src="bpmn/soll.svg" alt="BPMN-Diagramm des Soll-Prozesses mit fünf Bahnen: Kunde, Retourenportal, Lager, Kundenservice und Zahlung. Der Kunde meldet die Retoure im Portal an, das System prüft automatisch und erzeugt einen QR-Code, das Lager ordnet per Scan zu und prüft nach Regeln A, B oder C, Ausnahmen gehen an den Kundenservice, die Erstattung läuft täglich automatisch per Schnittstelle." width="2052" height="652" loading="lazy" /></div>
+          <figcaption>Soll-Prozess in BPMN 2.0 · <a href="bpmn/soll.svg" target="_blank" rel="noopener">Vollbild</a> · <a href="bpmn/soll.bpmn" download>soll.bpmn herunterladen</a></figcaption>
+        </figure>
+      </div>
+
+      <div class="container case-layout">
+        <div class="toc-spacer" aria-hidden="true"></div>
+        <div class="case-body">
+          <ol class="pain-list improvement-list">
+            <li><span class="improve">1</span><div><strong>Self-Service-Portal</strong> statt E-Mail; Retourengrund als Pflichtfeld. <em>Löst 1, 7</em></div></li>
+            <li><span class="improve">2</span><div><strong>Automatische Prüfung</strong> von Frist und Rückgabeanspruch nach festen Regeln. <em>Löst 1</em></div></li>
+            <li><span class="improve">3</span><div><strong>QR-Code statt PDF-Label</strong>, Abgabe ohne Drucker, Status-E-Mails ab Anmeldung. <em>Löst 2, 7</em></div></li>
+            <li><span class="improve">4</span><div><strong>Scan beim Wareneingang</strong> ordnet das Paket sofort zu und setzt den Status. <em>Löst 2</em></div></li>
+            <li><span class="improve">5</span><div><strong>Prüfregeln A/B/C im System</strong>, Ergebnis ohne Medienbruch. <em>Löst 3, 4</em></div></li>
+            <li><span class="improve">6</span><div><strong>Tägliche automatische Erstattung</strong> per Schnittstelle zum Zahlungsanbieter. <em>Löst 5, 6</em></div></li>
+          </ol>
+
+          <!-- 7 -->
+          <section id="anforderungen" class="case-section">
+            <p class="step">07</p>
+            <h2>Anforderungen</h2>
+
+            <h3>Geschäftsregeln</h3>
+            <div class="table-wrap">
+              <table class="data-table req">
+                <thead><tr><th scope="col">ID</th><th scope="col">Regel</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">GR-01</th><td>Rückgabe innerhalb von 14 Tagen nach Erhalt der Ware (gesetzliches Widerrufsrecht). Eine längere freiwillige Frist, z. B. 30 Tage, ist konfigurierbar.</td></tr>
+                  <tr><th scope="row">GR-02</th><td>Die Erstattung erfolgt spätestens 14 Tage nach dem Widerruf. Sie darf zurückgehalten werden, bis die Ware eingegangen ist oder der Kunde den Rückversand nachweist (§ 357 BGB). Internes Ziel: Erstattung spätestens 1 Werktag nach der Prüfung.</td></tr>
+                  <tr><th scope="row">GR-03</th><td>Erstattet wird über dasselbe Zahlungsmittel, mit dem bezahlt wurde.</td></tr>
+                  <tr><th scope="row">GR-04</th><td>Zustand A (wie neu) → volle Erstattung automatisch. Zustand B (Gebrauchsspuren) und C (beschädigt oder unvollständig) → Entscheidung durch den Kundenservice.</td></tr>
+                  <tr><th scope="row">GR-05</th><td>Marktplatz-Retouren folgen den Regeln des jeweiligen Marktplatzes; die Erstattung läuft über dessen Schnittstelle.</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Funktionale Anforderungen</h3>
+            <div class="table-wrap">
+              <table class="data-table req">
+                <thead><tr><th scope="col">ID</th><th scope="col">Das System muss …</th><th scope="col">Priorität</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">FA-01</th><td>… die Anmeldung einer Retoure über das Kundenkonto oder über Bestellnummer plus Postleitzahl ermöglichen.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-02</th><td>… einen Retourengrund aus einer festen Liste als Pflichtfeld abfragen; bei „Defekt“ optional ein Foto.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-03</th><td>… Frist und Rückgabefähigkeit automatisch prüfen (GR-01) und eine Ablehnung begründen.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-04</th><td>… über die Schnittstelle des Versanddienstleisters einen QR-Code bzw. ein Label erzeugen.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-05</th><td>… bei jedem Statuswechsel eine E-Mail an den Kunden senden.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-06</th><td>… ein Paket per Scan des QR-Codes der Retoure zuordnen.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-07</th><td>… das Prüfergebnis mit Zustandsklasse A/B/C erfassen; bei B/C sind Foto und Kommentar Pflicht.</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-08</th><td>… Erstattungen für Zustand A täglich automatisch über die Schnittstelle des Zahlungsanbieters auslösen (GR-03).</td><td><span class="prio must">Must</span></td></tr>
+                  <tr><th scope="row">FA-09</th><td>… Ausnahmen (B/C, fehlgeschlagene Erstattungen, unbekannte Pakete) in einer Queue für den Kundenservice bereitstellen.</td><td><span class="prio should">Should</span></td></tr>
+                  <tr><th scope="row">FA-10</th><td>… Kennzahlen und Retourengründe je Artikel auswerten und als CSV exportieren.</td><td><span class="prio should">Should</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>Nicht-funktionale Anforderungen</h3>
+            <div class="table-wrap">
+              <table class="data-table req">
+                <thead><tr><th scope="col">ID</th><th scope="col">Anforderung</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">NFA-01</th><td><strong>Datenschutz:</strong> nur notwendige Daten (DSGVO), Löschkonzept, Auftragsverarbeitungsvertrag mit dem Versanddienstleister.</td></tr>
+                  <tr><th scope="row">NFA-02</th><td><strong>Nachvollziehbarkeit:</strong> jede Statusänderung und Erstattung wird mit Zeitpunkt und Auslöser protokolliert.</td></tr>
+                  <tr><th scope="row">NFA-03</th><td><strong>Zuverlässigkeit:</strong> keine Doppelerstattung, auch bei Wiederholungen oder Ausfällen (idempotente Verarbeitung).</td></tr>
+                  <tr><th scope="row">NFA-04</th><td><strong>Barrierefreiheit:</strong> das Portal erfüllt WCAG 2.1 AA (Barrierefreiheitsstärkungsgesetz).</td></tr>
+                  <tr><th scope="row">NFA-05</th><td><strong>Verfügbarkeit:</strong> Portal mindestens 99,5 % pro Monat; Scan-Ergebnis im Lager in unter 2 Sekunden.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 8 -->
+          <section id="stories" class="case-section">
+            <p class="step">08</p>
+            <h2>User Stories</h2>
+            <p>Priorisiert nach MoSCoW. Alle zehn Stories gibt es als <a href="data/user-stories.csv" download>CSV für den Jira-Import</a>.</p>
+
+            <div class="stories">
+              <article class="story">
+                <header><span class="story-id">US-01</span><span class="prio must">Must</span></header>
+                <h3>Retoure online anmelden</h3>
+                <p class="story-text">Als <strong>Kunde</strong> möchte ich meine Retoure selbst online anmelden, damit ich nicht auf eine Antwort per E-Mail warten muss.</p>
+                <ul class="ac">
+                  <li><b>Gegeben</b> eine Bestellung innerhalb der Frist, <b>wenn</b> ich Artikel und Grund wähle und absende, <b>dann</b> erhalte ich sofort einen QR-Code und eine Bestätigung.</li>
+                  <li><b>Gegeben</b> die Frist ist abgelaufen, <b>dann</b> sehe ich eine verständliche Begründung und eine Kontaktmöglichkeit.</li>
+                </ul>
+              </article>
+              <article class="story">
+                <header><span class="story-id">US-02</span><span class="prio must">Must</span></header>
+                <h3>Retourenstatus verfolgen</h3>
+                <p class="story-text">Als <strong>Kunde</strong> möchte ich jederzeit den Status meiner Retoure sehen, damit ich nicht nachfragen muss.</p>
+                <ul class="ac">
+                  <li><b>Wenn</b> sich der Status ändert, <b>dann</b> erhalte ich innerhalb von 15 Minuten eine E-Mail.</li>
+                  <li><b>Wenn</b> erstattet wurde, <b>dann</b> nennt die E-Mail Betrag und Zahlungsart.</li>
+                </ul>
+              </article>
+              <article class="story">
+                <header><span class="story-id">US-03</span><span class="prio must">Must</span></header>
+                <h3>Paket per Scan zuordnen</h3>
+                <p class="story-text">Als <strong>Mitarbeiter im Lager</strong> möchte ich ein Paket per Scan zuordnen, damit ich keine Bestellungen mehr suchen muss.</p>
+                <ul class="ac">
+                  <li><b>Wenn</b> ich den QR-Code scanne, <b>dann</b> sehe ich in unter 2 Sekunden Bestellung, Artikel und Grund.</li>
+                  <li><b>Gegeben</b> ein unbekannter Code, <b>dann</b> landet das Paket im Klärfach und es entsteht eine Aufgabe.</li>
+                </ul>
+              </article>
+              <article class="story">
+                <header><span class="story-id">US-04</span><span class="prio must">Must</span></header>
+                <h3>Ware nach Prüfregeln bewerten</h3>
+                <p class="story-text">Als <strong>Mitarbeiter im Lager</strong> möchte ich die Ware nach festen Regeln bewerten, damit Entscheidungen einheitlich sind.</p>
+                <ul class="ac">
+                  <li><b>Wenn</b> ich prüfe, <b>dann</b> ist die Zustandsklasse A, B oder C ein Pflichtfeld.</li>
+                  <li><b>Gegeben</b> Zustand B oder C, <b>dann</b> sind Foto und Kommentar Pflicht.</li>
+                </ul>
+              </article>
+              <article class="story">
+                <header><span class="story-id">US-05</span><span class="prio must">Must</span></header>
+                <h3>Automatische Erstattung</h3>
+                <p class="story-text">Als <strong>Buchhaltung</strong> möchte ich, dass Erstattungen für Zustand A automatisch laufen, damit Kunden schneller ihr Geld erhalten.</p>
+                <ul class="ac">
+                  <li><b>Gegeben</b> Zustand A, <b>dann</b> wird spätestens am nächsten Werktag über dasselbe Zahlungsmittel erstattet.</li>
+                  <li><b>Wenn</b> eine Erstattung wiederholt wird, <b>dann</b> wird sie nicht doppelt ausgezahlt.</li>
+                  <li><b>Wenn</b> die Erstattung fehlschlägt, <b>dann</b> landet sie in der Fehler-Queue mit Benachrichtigung.</li>
+                </ul>
+              </article>
+              <article class="story">
+                <header><span class="story-id">US-06</span><span class="prio should">Should</span></header>
+                <h3>Ausnahmen-Queue</h3>
+                <p class="story-text">Als <strong>Kundenservice</strong> möchte ich nur noch Ausnahmen bearbeiten, damit ich mich auf die schwierigen Fälle konzentrieren kann.</p>
+                <ul class="ac">
+                  <li><b>Wenn</b> ich die Queue öffne, <b>dann</b> sind Fälle nach Fristablauf sortiert, mit Fotos und Grund.</li>
+                </ul>
+              </article>
+            </div>
+            <p class="more-stories">Außerdem: US-07 KPI-Dashboard <span class="prio should">Should</span> · US-08 Retourengründe je Artikel <span class="prio could">Could</span> · US-09 Sofort-Erstattung unter 50 € beim Carrier-Scan <span class="prio could">Could</span> · US-10 Umtausch <span class="prio wont">Won't</span></p>
+          </section>
+
+          <!-- 9 -->
+          <section id="nutzen" class="case-section">
+            <p class="step">09</p>
+            <h2>Nutzen &amp; Roadmap</h2>
+            <p>Modellrechnung auf Basis der Ist-Daten. Die Annahmen stehen offen dabei; Ergebnisse nach Einführung wären zu messen.</p>
+            <div class="table-wrap">
+              <table class="data-table compare">
+                <thead><tr><th scope="col">Kennzahl</th><th scope="col">Ist</th><th scope="col">Quick Win<br /><span>täglich erstatten</span></th><th scope="col">Soll<br /><span>alle Maßnahmen</span></th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Ø Tage bis zur Erstattung</th><td>15,2</td><td>11,7</td><td><strong>5,9</strong></td></tr>
+                  <tr><th scope="row">Erstattungen nach mehr als 14 Tagen</th><td>52,4 %</td><td>19,2 %</td><td><strong>0 %</strong></td></tr>
+                  <tr><th scope="row">Kundennachfragen pro Jahr</th><td>5.321</td><td>3.208 (−40 %)</td><td><strong>≈ 480 (−91 %)</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="assumptions">
+              <strong>Annahmen:</strong> Soll: Label sofort, Prüfung 1 Tag nach Eingang, Erstattung 1 Tag nach Prüfung, Transport unverändert.
+              Nachfragen folgen demselben Zusammenhang mit der Wartezeit wie im Ist. Weil die Soll-Rechnung optimistisch ist,
+              plane ich im Business Case konservativ mit <strong>−50 % Nachfragen</strong>. Bei angenommen 5 € Bearbeitungskosten
+              pro Nachfrage entspricht das rund <strong>13.000 € pro Jahr</strong>, zusätzlich zur eingesparten Handarbeit bei
+              Zuordnung und Erstattung.
+            </p>
+
+            <h3>Roadmap</h3>
+            <ol class="roadmap">
+              <li>
+                <p class="phase">Phase 1 · Quick Wins · ca. 4 Wochen</p>
+                <p>Erstattungslauf täglich statt wöchentlich, E-Mail-Vorlagen für Statusinfos, Prüfkapazität im Dezember und Januar aufstocken, Prüfregeln A/B/C einführen (zunächst auf Papier).</p>
+              </li>
+              <li>
+                <p class="phase">Phase 2 · MVP Retourenportal · ca. 3 Monate</p>
+                <p>US-01 bis US-05: Self-Service-Anmeldung, QR-Code, Scan im Lager, Prüfmaske, automatische Erstattung. Erfolgsmessung über die KPIs aus Abschnitt 04.</p>
+              </li>
+              <li>
+                <p class="phase">Phase 3 · Ausbau</p>
+                <p>US-06 bis US-09: Ausnahmen-Queue, KPI-Dashboard, Retourengründe je Artikel für Einkauf und Content, Sofort-Erstattung für kleine Beträge.</p>
+              </li>
+            </ol>
+          </section>
+
+          <!-- 10 -->
+          <section id="downloads" class="case-section">
+            <p class="step">10</p>
+            <h2>Downloads &amp; Methodik</h2>
+            <ul class="downloads">
+              <li><a href="bpmn/ist.bpmn" download>ist.bpmn</a> und <a href="bpmn/soll.bpmn" download>soll.bpmn</a>: BPMN 2.0, öffnen mit Camunda Modeler oder <a href="https://demo.bpmn.io" target="_blank" rel="noreferrer">demo.bpmn.io</a></li>
+              <li><a href="data/user-stories.csv" download>user-stories.csv</a>: 10 User Stories mit Akzeptanzkriterien, importierbar in Jira</li>
+              <li><a href="data/returns.csv" download>returns.csv</a> und <a href="data/orders.csv" download>orders.csv</a>: synthetischer Datensatz</li>
+              <li><a href="data/analysis.sql" target="_blank" rel="noopener">analysis.sql</a>: alle KPI-Abfragen</li>
+              <li><a href="https://github.com/engjellm2000/engjellm2000.github.io/tree/main/projects/retouren" target="_blank" rel="noreferrer">Quellcode auf GitHub</a>: Datengenerator, Analyse-Skript und BPMN-Generator (Python)</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Engjëll Mustafa · Fallstudie mit fiktivem Unternehmen und synthetischen Daten</p>
+        <p><a href="../../?lang=de">Zum Portfolio</a></p>
+      </div>
+    </footer>
+
+    <script src="dashboard-data.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

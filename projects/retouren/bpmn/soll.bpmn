@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SOLL" targetNamespace="https://engjellm2000.github.io/projects/retouren" exporter="generate_bpmn.py" exporterVersion="1.0">
+  <bpmn:collaboration id="Collab_SOLL"><bpmn:participant id="Pool_SOLL" name="Hauswerk Versand GmbH (fiktiv) · SOLL" processRef="Process_SOLL" /></bpmn:collaboration>
+  <bpmn:process id="Process_SOLL" name="Retourenprozess SOLL" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_SOLL">
+      <bpmn:lane id="Lane_kunde" name="Kunde">
+        <bpmn:flowNodeRef>S_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_portal</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_rej_end</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_drop</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_portal" name="Retourenportal">
+        <bpmn:flowNodeRef>S_rules</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_gw1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_qr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_scan</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_lager" name="Lager">
+        <bpmn:flowNodeRef>S_assign</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_inspect</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_gw2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ks" name="Kundenservice">
+        <bpmn:flowNodeRef>S_exception</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_pay" name="Zahlung (System)">
+        <bpmn:flowNodeRef>S_refund</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>S_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="S_start" name="Rückgabe gewünscht">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="S_portal" name="Im Portal anmelden (Grund wählen)">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="S_rules" name="Frist &amp; Anspruch autom. prüfen">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="S_gw1" name="Berechtigt?">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="S_qr" name="QR-Code + Status- Mail senden">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:task id="S_reject" name="Begründete Ablehnung erhalten">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="S_rej_end" name="Abgelehnt">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="S_drop" name="Paket abgeben (QR, ohne Drucker)">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:intermediateCatchEvent id="S_scan" name="Carrier-Scan empfangen">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="Msg_S_scan" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="S_assign" name="Paket per QR scannen, zuordnen">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="S_inspect" name="Prüfung nach Prüfregeln A/B/C">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="S_gw2" name="Wie erwartet?">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="S_exception" name="Abweichung klären (Ausnahmen)">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="S_refund" name="Erstattung per API (täglich)">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="S_end" name="Erstattet, Kunde informiert">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="S_start" targetRef="S_portal" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="S_portal" targetRef="S_rules" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="S_rules" targetRef="S_gw1" />
+    <bpmn:sequenceFlow id="Flow_4" name="ja" sourceRef="S_gw1" targetRef="S_qr" />
+    <bpmn:sequenceFlow id="Flow_5" name="nein" sourceRef="S_gw1" targetRef="S_reject" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="S_reject" targetRef="S_rej_end" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="S_qr" targetRef="S_drop" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="S_drop" targetRef="S_scan" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="S_scan" targetRef="S_assign" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="S_assign" targetRef="S_inspect" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="S_inspect" targetRef="S_gw2" />
+    <bpmn:sequenceFlow id="Flow_12" name="ja" sourceRef="S_gw2" targetRef="S_refund" />
+    <bpmn:sequenceFlow id="Flow_13" name="nein" sourceRef="S_gw2" targetRef="S_exception" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="S_exception" targetRef="S_refund" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="S_refund" targetRef="S_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_SOLL"><bpmndi:BPMNPlane id="Plane_SOLL" bpmnElement="Collab_SOLL">
+    <bpmndi:BPMNShape id="Pool_SOLL_di" bpmnElement="Pool_SOLL" isHorizontal="true"><dc:Bounds x="0" y="0" width="2058" height="650" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_kunde_di" bpmnElement="Lane_kunde" isHorizontal="true"><dc:Bounds x="34" y="0" width="2024" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_portal_di" bpmnElement="Lane_portal" isHorizontal="true"><dc:Bounds x="34" y="130" width="2024" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_lager_di" bpmnElement="Lane_lager" isHorizontal="true"><dc:Bounds x="34" y="260" width="2024" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_ks_di" bpmnElement="Lane_ks" isHorizontal="true"><dc:Bounds x="34" y="390" width="2024" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Lane_pay_di" bpmnElement="Lane_pay" isHorizontal="true"><dc:Bounds x="34" y="520" width="2024" height="130" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_start_di" bpmnElement="S_start"><dc:Bounds x="130" y="47" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_portal_di" bpmnElement="S_portal"><dc:Bounds x="232" y="32" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_rules_di" bpmnElement="S_rules"><dc:Bounds x="372" y="162" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_gw1_di" bpmnElement="S_gw1" isMarkerVisible="true"><dc:Bounds x="545" y="172" width="46" height="46" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_qr_di" bpmnElement="S_qr"><dc:Bounds x="652" y="162" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_reject_di" bpmnElement="S_reject"><dc:Bounds x="652" y="32" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_rej_end_di" bpmnElement="S_rej_end"><dc:Bounds x="830" y="47" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_drop_di" bpmnElement="S_drop"><dc:Bounds x="932" y="32" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_scan_di" bpmnElement="S_scan"><dc:Bounds x="1110" y="177" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_assign_di" bpmnElement="S_assign"><dc:Bounds x="1212" y="292" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_inspect_di" bpmnElement="S_inspect"><dc:Bounds x="1352" y="292" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_gw2_di" bpmnElement="S_gw2" isMarkerVisible="true"><dc:Bounds x="1525" y="302" width="46" height="46" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_exception_di" bpmnElement="S_exception"><dc:Bounds x="1632" y="422" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_refund_di" bpmnElement="S_refund"><dc:Bounds x="1772" y="552" width="112" height="66" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="S_end_di" bpmnElement="S_end"><dc:Bounds x="1950" y="567" width="36" height="36" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="166" y="65" /><di:waypoint x="232" y="65" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="344" y="65" /><di:waypoint x="356" y="65" /><di:waypoint x="356" y="195" /><di:waypoint x="372" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="484" y="195" /><di:waypoint x="545" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="591" y="195" /><di:waypoint x="652" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="568" y="172" /><di:waypoint x="568" y="65" /><di:waypoint x="652" y="65" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"><di:waypoint x="764" y="65" /><di:waypoint x="830" y="65" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"><di:waypoint x="764" y="195" /><di:waypoint x="916" y="195" /><di:waypoint x="916" y="65" /><di:waypoint x="932" y="65" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8"><di:waypoint x="1044" y="65" /><di:waypoint x="1094" y="65" /><di:waypoint x="1094" y="195" /><di:waypoint x="1110" y="195" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9"><di:waypoint x="1146" y="195" /><di:waypoint x="1196" y="195" /><di:waypoint x="1196" y="325" /><di:waypoint x="1212" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="1324" y="325" /><di:waypoint x="1352" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="1464" y="325" /><di:waypoint x="1525" y="325" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="1571" y="325" /><di:waypoint x="1756" y="325" /><di:waypoint x="1756" y="585" /><di:waypoint x="1772" y="585" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="1548" y="348" /><di:waypoint x="1548" y="455" /><di:waypoint x="1632" y="455" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1744" y="455" /><di:waypoint x="1756" y="455" /><di:waypoint x="1756" y="585" /><di:waypoint x="1772" y="585" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="1884" y="585" /><di:waypoint x="1950" y="585" /></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

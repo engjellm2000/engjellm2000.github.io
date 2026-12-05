@@ -80,6 +80,10 @@
       "p3.solution": "Statistical anomaly detection (MAD) on DuckDB, followed by a bounded investigation using read-only SQL. Every finding is linked to its data source, assumptions and limits.",
       "p3.highlights": "<li>Deterministic, reproducible detection instead of black-box results</li><li>Budgets for steps, queries, time and cost; every query is logged</li><li>Tenant isolation with Supabase Auth and PostgreSQL row-level security</li><li>Import of the public Olist dataset, Shopify OAuth integration, evaluation suite and CI</li>",
 
+      "ba.kicker": "Business analysis · Case study",
+      "ba.title": "Returns process in online retail",
+      "ba.text": "As-is and to-be process in BPMN 2.0, data analysis with SQL, root-cause analysis, requirements and user stories. Model result: refunds after 5.9 instead of 15.2 days.",
+      "ba.cta": "View case study (in German)",
       "p4.title": "Services marketplace",
       "p4.tagline": "Microservice platform with Node.js, RabbitMQ and Kubernetes on AWS.",
       "p4.challenge": "A platform for buying and selling services with offers, orders, reviews and real-time chat — independently deployable and observable in operation.",
@@ -196,6 +200,10 @@
       "p3.solution": "Zbulim statistikor i anomalive (MAD) mbi DuckDB, i ndjekur nga një hetim i kufizuar me SQL vetëm për lexim. Çdo gjetje lidhet me burimin e të dhënave, supozimet dhe kufizimet.",
       "p3.highlights": "<li>Zbulim determinist dhe i riprodhueshëm, në vend të rezultateve “black box”</li><li>Kufij për hapa, pyetje, kohë dhe kosto; çdo pyetje regjistrohet</li><li>Ndarje e klientëve me Supabase Auth dhe PostgreSQL row-level security</li><li>Import i dataset-it publik Olist, integrim Shopify OAuth, suitë vlerësimi dhe CI</li>",
 
+      "ba.kicker": "Analizë biznesi · Studim rasti",
+      "ba.title": "Procesi i kthimeve në tregtinë online",
+      "ba.text": "Procesi aktual dhe i synuar në BPMN 2.0, analizë të dhënash me SQL, analizë e shkaqeve, kërkesa dhe user stories. Rezultati i modelit: rimbursim pas 5,9 ditësh në vend të 15,2.",
+      "ba.cta": "Shiko studimin e rastit (në gjermanisht)",
       "p4.title": "Treg shërbimesh",
       "p4.tagline": "Platformë mikroshërbimesh me Node.js, RabbitMQ dhe Kubernetes në AWS.",
       "p4.challenge": "Një platformë për blerjen dhe shitjen e shërbimeve me oferta, porosi, vlerësime dhe chat në kohë reale — e vendosshme në mënyrë të pavarur dhe e monitorueshme gjatë operimit.",
