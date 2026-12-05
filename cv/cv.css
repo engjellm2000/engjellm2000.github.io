@@ -118,3 +118,11 @@ h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
   .entry-meta { text-align: left; white-space: normal; }
   .split { grid-template-columns: 1fr; gap: 0; }
 }
+
+/* ATS-friendly experience structure */
+.dev-role { margin-bottom: 2.6mm; padding-bottom: 2mm; border-bottom: 1px solid var(--rule); }
+.entry.project { padding-left: 3.5mm; border-left: 2px solid var(--accent-soft); margin-bottom: 3mm; }
+h4.entry-title { margin: 0; font-size: 10pt; font-weight: 700; }
+h4.entry-title span { font-weight: 400; color: var(--muted); }
+.repo { margin: .8mm 0 0; font-size: 8.2pt; color: var(--accent); }
+.repo a { color: var(--accent); }
