@@ -30,3 +30,10 @@ Sticky header, active-section highlighting, mobile menu, subtle reveal on scroll
 - Scroll-velocity stack band, animated data flow on every diagram edge, tilt + glare on diagrams/code, magnetic buttons, blend-mode cursor ring (fine pointers only).
 - Contact canvas: event streams converge on the email button.
 - prefers-reduced-motion: static frame, no boot/cursor/tilt. `?motion=1` forces motion for testing.
+
+## v5 — React rebuild
+- Same visual system (styles.css reused as global CSS), now React 19 + TypeScript + Vite.
+- Hero lab is a real 3D scene (React Three Fiber): service slabs around a glowing Kafka bus, packets with comet tails, arrival shockwaves, bloom, floating sparkles, camera intro and pointer parallax. Vertical layout under 520 px.
+- Tabs and the nav indicator use Motion layoutId pills; stack band is driven by scroll velocity; skill cards enter with a slight 3D rotation.
+- Command palette rebuilt with cmdk. Smooth scrolling with Lenis (off for reduced motion).
+- The 3D scene is lazy-loaded and renders only while visible.

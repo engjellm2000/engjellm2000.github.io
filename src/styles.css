@@ -1311,7 +1311,7 @@ h1, h2, .metric b { font-family: var(--font-kinetic); font-optical-sizing: auto;
 .lab { background-color: rgba(11, 13, 20, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 /* kinetic headline */
-.hero-lab h1 { font-weight: 760; letter-spacing: -0.04em; font-size: clamp(2.6rem, 5vw, 4.3rem); line-height: 1.02; }
+.hero-lab h1 { font-weight: 760; letter-spacing: -0.04em; font-size: clamp(2.5rem, 4.1vw, 3.7rem); line-height: 1.03; max-width: 15ch; }
 .fx-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .fx-line-in { display: block; }
 .fx-w { display: inline-block; white-space: nowrap; }
@@ -1371,3 +1371,59 @@ h1.fx-live .fx-c { transition: font-weight .28s cubic-bezier(.2,.8,.2,1); }
   .hero-lab .fx-field { -webkit-mask-image: none; mask-image: none; opacity: .45; }
 }
 .contact .fx-field { opacity: .6; }
+
+/* ============================================================
+   v5 — React rebuild (3D lab, cmdk, motion pills)
+   ============================================================ */
+#root { display: contents; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 3D lab */
+.lab-stage-3d { height: 390px; background: #0a0c14; }
+.lab3d-canvas { position: absolute !important; inset: 0; }
+.lab3d-loading { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(35, 70, 224, .18), transparent 70%); animation: lab3d-pulse 1.4s ease-in-out infinite; }
+@keyframes lab3d-pulse { 50% { opacity: .45; } }
+.lab3d-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; color: #8a93ad; font: 13px var(--mono); text-align: center; }
+.lab3d-node {
+  display: block; padding-left: 12px; color: #dfe3ee; font: 500 11.5px/1 var(--mono); white-space: nowrap; letter-spacing: .01em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .6); transition: color .2s;
+}
+.lab3d-node[data-state="hot"], .lab3d-node[data-state="send"] { color: #fff; }
+.lab3d-node[data-state="held"] { color: #fde68a; }
+.lab3d-node[data-state="dup"] { color: #fecdd3; }
+.lab3d-bus { color: #8ea2ff; font: 11px var(--mono); }
+.lab3d-chip {
+  display: block; padding: 3px 9px; border: 1px solid #8ea2ff; border-radius: 999px;
+  background: rgba(10, 12, 20, .86); color: #e6e9f2; font: 11px/1.2 var(--mono); white-space: nowrap; opacity: 0; transition: opacity .15s;
+}
+@media (max-width: 519px) { .lab-stage-3d { height: 520px; } .lab3d-node { font-size: 11px; } }
+
+/* nav + tab pills animated with layoutId */
+.nav a { position: relative; }
+.nav a.is-active::after { display: none; }
+.nav-pill { position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent); }
+.ptab { position: relative; }
+.ptab[aria-selected="true"] { background: transparent; box-shadow: none; }
+.ptab-pill { position: absolute; inset: 0; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(11, 13, 18, .1), 0 4px 14px rgba(11, 13, 18, .06); }
+.ptab-label { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+
+/* command palette (cmdk) */
+.cmdk-overlay { position: fixed; inset: 0; z-index: 500; display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 0; background: rgba(5, 7, 12, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cmdk-overlay > div { width: min(640px, 100%); }
+.cmd-box [cmdk-input] { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--ink); font: 17px var(--font); }
+.cmd-list { max-height: min(420px, 60vh); }
+.cmd-list [cmdk-group-heading] { padding: 10px 12px 4px; color: var(--faint); font-size: 12px; font-weight: 600; }
+.cmd-list [cmdk-item] { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: var(--ink); cursor: pointer; transition: background .12s, color .12s; }
+.cmd-list [cmdk-item][data-selected="true"] { background: var(--accent-soft); color: var(--accent-hover); }
+.cmd-list .cmd-empty { padding: 16px 12px; }
+
+/* toast (positioned without transform so motion can animate it) */
+.toast { left: 0; right: 0; width: fit-content; margin: 0 auto; transform: none; opacity: 1; transition: none; }
+
+/* cursor: motion moves it, CSS scales it */
+.fx-cursor { margin: -17px 0 0 -17px; transition: opacity .3s, background-color .25s, border-width .25s, scale .25s cubic-bezier(.2,.8,.2,1); }
+.fx-cursor.on, .fx-cursor-dot.on { opacity: 1; }
+.fx-cursor.on-hot { scale: 2.1; }
+
+/* skills: 3D entry needs perspective */
+.skill-grid { perspective: 1200px; }
