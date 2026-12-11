@@ -37,3 +37,10 @@ Sticky header, active-section highlighting, mobile menu, subtle reveal on scroll
 - Tabs and the nav indicator use Motion layoutId pills; stack band is driven by scroll velocity; skill cards enter with a slight 3D rotation.
 - Command palette rebuilt with cmdk. Smooth scrolling with Lenis (off for reduced motion).
 - The 3D scene is lazy-loaded and renders only while visible.
+
+## v5.1 — the universe
+- One WebGL point cloud (15k points, 6.5k on phones) sits fixed behind the whole page. Every section names a shape with `data-station`; scrolling morphs the cloud from one shape to the next in a custom shader (each point starts its morph at its own moment, so shapes dissolve and re-form).
+- Shapes come from the content: Kafka partition lanes (hero), a globe banded by the real language shares (metrics), a service ring around Kafka (ShopClass), a modular cube (MITTE), a funnel into one finding (BI Agent), a gateway hub with spokes (thesis), a BPMN flow (case study), six skill orbits, the initials "EM" (about) and a galaxy (contact).
+- The cursor pushes points away; every lab event sends a coloured pulse through the cloud.
+- Dark glass theme so the cloud shows through; a dark text halo keeps copy readable.
+- Motion levels: full by default; the OS "reduce motion" setting only calms the large effects (smooth scroll, skew, camera sway); the header switch turns all motion off and is remembered.

@@ -1,19 +1,13 @@
-import { useEffect, useRef } from "react";
 import { CV, useI18n } from "../i18n/I18n";
 import { Icon } from "./Icons";
 import { Lab } from "../lab/Lab";
-import { onTravel } from "../lab/engine";
-import { EventField, type FieldHandle } from "../effects/EventField";
 import { KineticHeadline } from "../effects/KineticHeadline";
 
 export function Hero({ ready }: { ready: boolean }) {
   const { t, lang } = useI18n();
-  const field = useRef<FieldHandle>(null);
-  useEffect(() => onTravel((c) => field.current?.broadcast(c)), []);
 
   return (
-    <section className="hero-lab" id="top" aria-labelledby="hero-title">
-      <EventField ref={field} lanes={11} density={520} max={1700} clickable />
+    <section className="hero-lab" id="top" aria-labelledby="hero-title" data-station="lanes">
       <div className="container lab-grid">
         <div className="lab-copy">
           <p className="status status-dark"><span className="status-dot" aria-hidden="true" /><span>{t("hero.status")}</span></p>

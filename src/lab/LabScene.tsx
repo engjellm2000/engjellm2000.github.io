@@ -8,7 +8,7 @@ import { Grid, Html, Line, RoundedBox, Sparkles } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { live, NODE_IDS, type NodeId, type Packet } from "./engine";
-import { pointer, reducedMotion } from "../lib/env";
+import { calmMotion, pointer, reducedMotion } from "../lib/env";
 
 type Slot = { p: THREE.Vector3; edge: THREE.Vector3; anchor: THREE.Vector3 };
 type Layout = { vertical: boolean; nodes: Record<NodeId, Slot>; bus: [THREE.Vector3, THREE.Vector3]; half: [number, number] };
@@ -47,11 +47,11 @@ function CameraRig({ layout, host }: { layout: Layout; host: React.RefObject<HTM
     const intro = 1 - (1 - k) ** 3;
     let px = 0, py = 0;
     const r = host.current?.getBoundingClientRect();
-    if (r && pointer.active && !reducedMotion) {
+    if (r && pointer.active && !calmMotion) {
       px = THREE.MathUtils.clamp((pointer.x - (r.left + r.width / 2)) / r.width, -1, 1);
       py = THREE.MathUtils.clamp((pointer.y - (r.top + r.height / 2)) / r.height, -1, 1);
     }
-    const sway = reducedMotion ? 0 : Math.sin(performance.now() / 4200) * 0.35;
+    const sway = calmMotion ? 0 : Math.sin(performance.now() / 4200) * 0.35;
     const orbit = (1 - intro) * 0.9 + (layout.vertical ? 0.12 : 0.26) + px * 0.18 + sway * 0.1;
     const d = dist * (1 + (1 - intro) * 0.55);
     const lift = layout.vertical ? 0.22 : 0.5;

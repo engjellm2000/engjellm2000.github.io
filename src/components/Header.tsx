@@ -3,7 +3,8 @@ import { motion } from "motion/react";
 import { CV, useI18n } from "../i18n/I18n";
 import { LANGS, type Lang } from "../i18n/strings";
 import { Icon } from "./Icons";
-import { isMac } from "../lib/env";
+import { isMac, reducedMotion, setMotion } from "../lib/env";
+import { MOTION } from "../i18n/extra";
 
 const NAV = [
   { href: "#work", key: "nav.work" },
@@ -16,15 +17,12 @@ const LANG_TITLE: Record<Lang, string> = { de: "Deutsch", en: "English", sq: "Sh
 export function Header({ onPalette }: { onPalette: () => void }) {
   const { t, lang, setLang } = useI18n();
   const [scrolled, setScrolled] = useState(false);
-  const [dark, setDark] = useState(true);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(scrollY > 8);
-      const hero = document.getElementById("top");
-      setDark(!!hero && hero.getBoundingClientRect().bottom > 68);
       let cur: string | null = null;
       for (const n of NAV) {
         const el = document.querySelector(n.href);
@@ -52,7 +50,7 @@ export function Header({ onPalette }: { onPalette: () => void }) {
   const kbd = isMac ? "⌘K" : lang === "de" ? "Strg K" : "Ctrl K";
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}${dark ? " on-dark" : ""}`} id="site-header">
+    <header className={`site-header${scrolled ? " is-scrolled" : ""} on-dark`} id="site-header">
       <div className="container header-inner">
         <a className="brand" href="#top" aria-label={t("nav.home")}>
           <span className="brand-mark" aria-hidden="true">EM</span>
@@ -69,6 +67,9 @@ export function Header({ onPalette }: { onPalette: () => void }) {
         </nav>
 
         <div className="header-actions">
+          <button className={`motion-btn${reducedMotion ? "" : " on"}`} type="button" aria-pressed={!reducedMotion} aria-label={MOTION[lang][reducedMotion ? "on" : "off"]} title={MOTION[lang][reducedMotion ? "on" : "off"]} onClick={() => setMotion(reducedMotion)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /><circle cx="12" cy="12" r="2.6" fill="currentColor" /></svg>
+          </button>
           <button className="cmd-btn" type="button" aria-label={t("cmd.open")} onClick={onPalette}>
             <Icon name="search" /><kbd>{kbd}</kbd>
           </button>

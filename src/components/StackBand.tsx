@@ -1,7 +1,7 @@
 /** Two rows of the tech stack drifting in opposite directions; scroll velocity speeds them up and skews them. */
 import { Fragment, useRef } from "react";
 import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity, wrap } from "motion/react";
-import { reducedMotion } from "../lib/env";
+import { calmMotion, reducedMotion } from "../lib/env";
 
 const ROWS = [
   ["Go", "Kafka", "PostgreSQL", "Redis", "gRPC", "Kubernetes", "Prometheus", "Grafana"],
@@ -23,7 +23,7 @@ function Row({ words, dir }: { words: string[]; dir: 1 | -1 }) {
   const items = [...words, ...words];
   return (
     <div className="stackband-row">
-      <motion.div className="stackband-track" ref={track} style={{ x, skewX: skew }}>
+      <motion.div className="stackband-track" ref={track} style={{ x, skewX: calmMotion ? 0 : skew }}>
         {items.map((w, i) => (
           <Fragment key={i}><span className={i % 2 ? "o" : ""}>{w}</span><i /></Fragment>
         ))}

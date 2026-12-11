@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { useI18n } from "./i18n/I18n";
 import { SvgSprite } from "./components/Icons";
 import { Header } from "./components/Header";
@@ -11,6 +11,7 @@ import { About, Contact, Footer, Skills } from "./components/Sections";
 import { BootIntro } from "./effects/BootIntro";
 import { Interactions } from "./effects/Interactions";
 import { SmoothScroll } from "./effects/SmoothScroll";
+const Universe = lazy(() => import("./universe/Universe").then((m) => ({ default: m.Universe })));
 
 export default function App() {
   const { t } = useI18n();
@@ -20,6 +21,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">{t("nav.skip")}</a>
       <SvgSprite />
+      <Suspense fallback={null}><Universe /></Suspense>
       <BootIntro onDone={() => setReady(true)} />
       <Header onPalette={() => setPalette(true)} />
       <main id="main">

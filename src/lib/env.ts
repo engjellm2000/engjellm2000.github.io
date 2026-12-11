@@ -1,8 +1,35 @@
-/** Motion preferences. `?motion=1` forces full motion (useful in test browsers that report reduced motion). */
-export const reducedMotion =
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-  !/[?&]motion=1/.test(location.search);
+/**
+ * Motion levels.
+ * - "full": everything.
+ * - "calm": the OS asks for reduced motion but the visitor made no choice here. Animations still run,
+ *   only the large vestibular effects (smooth-scroll hijack, scroll skew, camera sway) are toned down.
+ * - "off": the visitor switched motion off with the header toggle (stored), or `?motion=0`.
+ * `?motion=1` forces "full".
+ */
+export type MotionLevel = "full" | "calm" | "off";
+const MOTION_KEY = "em-motion";
+function readLevel(): MotionLevel {
+  if (typeof window === "undefined") return "full";
+  const q = new URLSearchParams(location.search).get("motion");
+  if (q === "1") return "full";
+  if (q === "0") return "off";
+  try {
+    const saved = localStorage.getItem(MOTION_KEY);
+    if (saved === "off" || saved === "full") return saved;
+  } catch { /* ignore */ }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full";
+}
+export const motionLevel: MotionLevel = readLevel();
+/** true only when motion is switched off entirely. */
+export const reducedMotion = motionLevel === "off";
+/** true when large, vestibular motion should be avoided. */
+export const calmMotion = motionLevel !== "full";
+export function setMotion(on: boolean) {
+  try { localStorage.setItem(MOTION_KEY, on ? "full" : "off"); } catch { /* ignore */ }
+  const url = new URL(location.href);
+  url.searchParams.delete("motion");
+  location.replace(url);
+}
 
 export const finePointer = typeof window !== "undefined" && window.matchMedia("(pointer: fine)").matches;
 

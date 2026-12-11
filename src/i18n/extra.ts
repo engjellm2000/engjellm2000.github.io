@@ -53,3 +53,9 @@ export const CL = {
   en: { go: "Go to", open: "Open", dl: "Download", act: "Action", work: "Projects", skills: "Skills", about: "About", contact: "Contact", case: "Returns case study (business analysis)", cvde: "CV German", cven: "CV English", cvsq: "CV Albanian", cvba: "CV Business Analyst", mail: "Copy email address", copied: "Copied: engjellm2000@gmail.com", sim: "Simulate an order in the live system", thesis: "Bachelor thesis: services marketplace", lang: "Language", none: "Nothing found" },
   sq: { go: "Shko te", open: "Hap", dl: "Shkarko", act: "Veprim", work: "Projektet", skills: "Aftësitë", about: "Rreth meje", contact: "Kontakti", case: "Studimi i kthimeve (analizë biznesi)", cvde: "CV në gjermanisht", cven: "CV në anglisht", cvsq: "CV në shqip", cvba: "CV Business Analyst", mail: "Kopjo adresën e emailit", copied: "U kopjua: engjellm2000@gmail.com", sim: "Simulo një porosi në sistemin live", thesis: "Punimi i diplomës: treg shërbimesh", lang: "Gjuha", none: "Asgjë nuk u gjet" },
 };
+
+export const MOTION = {
+  de: { off: "Animationen ausschalten", on: "Animationen einschalten" },
+  en: { off: "Turn animations off", on: "Turn animations on" },
+  sq: { off: "Çaktivizo animacionet", on: "Aktivizo animacionet" },
+};

@@ -27,7 +27,7 @@ export function Metrics() {
   const name = (k: string) => (k === "Other" ? LT[lang].other : k);
 
   return (
-    <section className="metrics" aria-label={t("metrics.aria")}>
+    <section className="metrics" aria-label={t("metrics.aria")} data-station="globe">
       <div className="container metrics-grid">
         <div className="metric"><CountUp to={4} /><span>{t("metrics.repos")}</span></div>
         <div className="metric"><CountUp to={20} /><span>{t("metrics.services")}</span></div>

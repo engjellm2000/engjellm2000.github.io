@@ -75,7 +75,7 @@ function ProjectCard({ p }: { p: Project }) {
     document.getElementById(`${p.id}-tab-${next}`)?.focus();
   };
   return (
-    <motion.article className="project" id={p.id} aria-labelledby={`${p.id}-title`} {...reveal}>
+    <motion.article className="project" id={p.id} aria-labelledby={`${p.id}-title`} data-station={p.id} {...reveal}>
       <div className="project-meta">
         <p className="project-index">{p.num} <span>{t(p.kind)}</span> · {p.year}</p>
         <h3 id={`${p.id}-title`}>{title}</h3>
@@ -141,7 +141,7 @@ export function Projects() {
           <p className="section-lead">{t("work.lead")}</p>
         </header>
         {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} />)}
-        <motion.article className="ba-teaser" id="business-analyse" aria-labelledby="ba-title" {...reveal}>
+        <motion.article className="ba-teaser" id="business-analyse" aria-labelledby="ba-title" data-station="bpmn" {...reveal}>
           <div className="ba-copy">
             <p className="project-index">05 <span>{t("ba.kicker")}</span></p>
             <h3 id="ba-title">{t("ba.title")}</h3>

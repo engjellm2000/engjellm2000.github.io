@@ -1,10 +1,8 @@
-import { useRef } from "react";
 import { motion } from "motion/react";
 import { CV, useI18n } from "../i18n/I18n";
 import type { Key, Lang } from "../i18n/strings";
 import { Icon, type IconName } from "./Icons";
 import { SKILLS } from "../data/projects";
-import { EventField } from "../effects/EventField";
 import { reducedMotion } from "../lib/env";
 
 const CHIP_I18N: Record<string, Record<Lang, string>> = {
@@ -21,7 +19,7 @@ const spot = (e: React.PointerEvent<HTMLElement>) => {
 export function Skills() {
   const { t, lang } = useI18n();
   return (
-    <section className="section section-tinted" id="skills" aria-labelledby="skills-title">
+    <section className="section section-tinted" id="skills" aria-labelledby="skills-title" data-station="orbits">
       <div className="container">
         <header className="section-head">
           <p className="kicker">{t("skills.kicker")}</p>
@@ -55,7 +53,7 @@ export function About() {
   const { t } = useI18n();
   const principles = [1, 2, 3, 4] as const;
   return (
-    <section className="section" id="about" aria-labelledby="about-title">
+    <section className="section" id="about" aria-labelledby="about-title" data-station="initials">
       <div className="container about-grid">
         <div className="about-main">
           <p className="kicker">{t("about.kicker")}</p>
@@ -98,16 +96,14 @@ export function About() {
 
 export function Contact() {
   const { t } = useI18n();
-  const mailBtn = useRef<HTMLAnchorElement>(null);
   return (
-    <section className="contact" id="contact" aria-labelledby="contact-title">
-      <EventField mode="sink" density={1100} max={700} target={mailBtn} />
+    <section className="contact" id="contact" aria-labelledby="contact-title" data-station="galaxy">
       <div className="container contact-grid">
         <div>
           <p className="kicker kicker-light">{t("contact.kicker")}</p>
           <h2 id="contact-title">{t("contact.title")}</h2>
           <p className="contact-lead">{t("contact.lead")}</p>
-          <a className="btn btn-light btn-lg" href="mailto:engjellm2000@gmail.com" ref={mailBtn}>
+          <a className="btn btn-light btn-lg" href="mailto:engjellm2000@gmail.com">
             <Icon name="mail" />engjellm2000@gmail.com
           </a>
         </div>

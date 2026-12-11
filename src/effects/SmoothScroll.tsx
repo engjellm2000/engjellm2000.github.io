@@ -2,11 +2,11 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { motion, useScroll, useSpring } from "motion/react";
-import { reducedMotion } from "../lib/env";
+import { calmMotion, reducedMotion } from "../lib/env";
 
 export function SmoothScroll() {
   useEffect(() => {
-    if (reducedMotion) return;
+    if (calmMotion) return;
     const lenis = new Lenis({ anchors: { offset: -72 }, lerp: 0.11, wheelMultiplier: 1 });
     let raf = 0;
     const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
