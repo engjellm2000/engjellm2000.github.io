@@ -132,6 +132,7 @@
     const a = pos[from], b = pos[to];
     const pts = direct ? [[a.cx, a.cy], [b.cx, b.cy]] : [[a.edge.x, a.edge.y], [a.anchor.x, a.anchor.y], [b.anchor.x, b.anchor.y], [b.edge.x, b.edge.y]];
     flash(from, "send", 700);
+    if (!direct) document.dispatchEvent(new CustomEvent("lab:travel", { detail: { color } }));
     if (reduced) { flash(to); return sleep(650); }
     const segs = []; let total = 0;
     for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); total += d; }

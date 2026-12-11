@@ -21,3 +21,12 @@ Sticky header, active-section highlighting, mobile menu, subtle reveal on scroll
 - Each project has tabs: architecture & results / real code excerpt (highlight.js, link to exact lines on GitHub).
 - Command palette on Ctrl/Cmd+K. Header switches to a dark variant over the hero.
 - Scroll-based fallbacks so nothing depends solely on IntersectionObserver.
+
+## v4 motion layer (fx.js)
+- Display type: Bricolage Grotesque (variable weight) for h1/h2/metrics; body stays system UI.
+- Boot intro once per session (~1.2 s, skippable by any input).
+- Hero canvas: events stream along Kafka-like "partition lanes"; cursor swirls them, click emits a burst, every lab event broadcasts its colour across the lanes.
+- Kinetic headline: lines rise in, letters gain weight on load; letters near the cursor thin out (line breaks frozen so nothing reflows).
+- Scroll-velocity stack band, animated data flow on every diagram edge, tilt + glare on diagrams/code, magnetic buttons, blend-mode cursor ring (fine pointers only).
+- Contact canvas: event streams converge on the email button.
+- prefers-reduced-motion: static frame, no boot/cursor/tilt. `?motion=1` forces motion for testing.

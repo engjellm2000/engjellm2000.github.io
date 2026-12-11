@@ -39,7 +39,7 @@
       "nav.cv": "CV",
       "nav.menu": "Open menu",
 
-      "hero.status": "Open to junior roles · Backend &amp; Full-Stack",
+      "hero.status": "Open to new roles · Backend &amp; Full-Stack",
       "hero.title": "I build reliable systems for e-commerce.",
       "hero.lead": "Software developer focused on backend and full-stack. With Go, Python and TypeScript I build event-driven microservices, transactional checkout and payment flows, and data analysis — complete, tested and publicly documented.",
       "hero.cta.work": "View my work",
@@ -162,7 +162,7 @@
 
       "contact.kicker": "Contact",
       "contact.title": "Let’s talk.",
-      "contact.lead": "I welcome enquiries about junior backend or full-stack roles. Email is the fastest way to reach me.",
+      "contact.lead": "I welcome enquiries about backend or full-stack roles. Email is the fastest way to reach me.",
       "contact.cv": "Download CV",
       "contact.profiles": "Profiles",
 
@@ -187,7 +187,7 @@
       "nav.cv": "CV",
       "nav.menu": "Hap menunë",
 
-      "hero.status": "I hapur për pozita junior · Backend &amp; Full-Stack",
+      "hero.status": "I hapur për pozita të reja · Backend &amp; Full-Stack",
       "hero.title": "Ndërtoj sisteme të besueshme për e-commerce.",
       "hero.lead": "Zhvillues softueri me fokus në backend dhe full-stack. Me Go, Python dhe TypeScript ndërtoj mikroshërbime të drejtuara nga ngjarjet, procese transaksionale checkout-i dhe pagesash, si dhe analiza të dhënash — të plota, të testuara dhe të dokumentuara publikisht.",
       "hero.cta.work": "Shiko projektet",
@@ -310,7 +310,7 @@
 
       "contact.kicker": "Kontakti",
       "contact.title": "Le të flasim.",
-      "contact.lead": "Mirëpres ofertat tuaja për pozita junior në backend ose full-stack. Mënyra më e shpejtë për të më kontaktuar është me email.",
+      "contact.lead": "Mirëpres ofertat tuaja për pozita në backend ose full-stack. Mënyra më e shpejtë për të më kontaktuar është me email.",
       "contact.cv": "Shkarko CV-në",
       "contact.profiles": "Profilet",
 

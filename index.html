@@ -24,7 +24,10 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="nav.skip">Zum Inhalt springen</a>
@@ -93,7 +96,7 @@
       <section class="hero-lab" id="top" aria-labelledby="hero-title">
         <div class="container lab-grid">
           <div class="lab-copy">
-            <p class="status status-dark"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Offen für Junior-Positionen · Backend &amp; Full-Stack</span></p>
+            <p class="status status-dark"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Offen für neue Positionen · Backend &amp; Full-Stack</span></p>
             <h1 id="hero-title" data-i18n="hero.title">Ich entwickle zuverlässige Systeme für den E-Commerce.</h1>
             <p class="lead" data-i18n="hero.lead">
               Softwareentwickler mit Schwerpunkt Backend und Full-Stack. Mit Go, Python und TypeScript baue ich
@@ -151,6 +154,11 @@
           </div>
         </div>
       </section>
+
+      <div class="stackband" aria-hidden="true">
+        <div class="stackband-row"><div class="stackband-track"><span class="">Go</span><i></i><span class="o">Kafka</span><i></i><span class="">PostgreSQL</span><i></i><span class="o">Redis</span><i></i><span class="">gRPC</span><i></i><span class="o">Kubernetes</span><i></i><span class="">Prometheus</span><i></i><span class="o">Grafana</span><i></i></div></div>
+        <div class="stackband-row"><div class="stackband-track"><span class="">TypeScript</span><i></i><span class="o">Python</span><i></i><span class="">Node.js</span><i></i><span class="o">React</span><i></i><span class="">Next.js</span><i></i><span class="o">RabbitMQ</span><i></i><span class="">Stripe</span><i></i><span class="o">DuckDB</span><i></i><span class="">FastAPI</span><i></i></div></div>
+      </div>
 
       <!-- ============================== WORK ============================== -->
       <section class="section" id="work" aria-labelledby="work-title">
@@ -719,7 +727,7 @@ func ReplayOrReserve(tx pgx.Tx, ctx context.Context, principalID, endpoint, key,
           <div>
             <p class="kicker kicker-light" data-i18n="contact.kicker">Kontakt</p>
             <h2 id="contact-title" data-i18n="contact.title">Lassen Sie uns sprechen.</h2>
-            <p class="contact-lead" data-i18n="contact.lead">Ich freue mich über Anfragen zu Junior-Positionen im Backend oder Full-Stack. Am schnellsten erreichen Sie mich per E-Mail.</p>
+            <p class="contact-lead" data-i18n="contact.lead">Ich freue mich über Anfragen zu Positionen im Backend oder Full-Stack. Am schnellsten erreichen Sie mich per E-Mail.</p>
             <a class="btn btn-light btn-lg" href="mailto:engjellm2000@gmail.com">
               <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
               engjellm2000@gmail.com
@@ -764,9 +772,10 @@ func ReplayOrReserve(tx pgx.Tx, ctx context.Context, principalID, endpoint, key,
       </div>
     </dialog>
 
-    <script src="i18n.js?v=3"></script>
-    <script src="script.js?v=3"></script>
+    <script src="i18n.js?v=4"></script>
+    <script src="script.js?v=4"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
-    <script src="lab.js?v=3" defer></script>
+    <script src="lab.js?v=4" defer></script>
+    <script src="fx.js?v=4" defer></script>
   </body>
 </html>
