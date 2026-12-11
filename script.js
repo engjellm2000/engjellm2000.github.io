@@ -56,6 +56,14 @@
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
     document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+    // Safety net: never leave content hidden if the observer does not fire.
+    setTimeout(() => document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight) el.classList.add("is-visible");
+    }), 1500);
+    window.addEventListener("scroll", () => document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.92) el.classList.add("is-visible");
+    }), { passive: true });
   } else {
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
   }

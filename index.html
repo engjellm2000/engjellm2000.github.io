@@ -48,6 +48,8 @@
       <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></g></symbol>
       <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.2 4.5 4.5 0 0 0 7 18Z"/><path d="m10 14 2-2 2 2M12 12v5"/></g></symbol>
       <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
     </svg>
 
@@ -67,6 +69,9 @@
         </nav>
 
         <div class="header-actions">
+          <button class="cmd-btn" type="button" id="cmd-open" data-i18n-aria="cmd.open" aria-label="Befehlspalette öffnen">
+            <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><kbd id="cmd-kbd">Strg K</kbd>
+          </button>
           <div class="lang-switch" role="group" data-i18n-aria="nav.language" aria-label="Sprache">
             <button type="button" data-lang="de" lang="de" aria-pressed="true" title="Deutsch">DE</button>
             <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
@@ -84,11 +89,11 @@
     </header>
 
     <main id="main">
-      <!-- ============================== HERO ============================== -->
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="container hero-grid">
-          <div class="hero-main">
-            <p class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Offen für Junior-Positionen · Backend &amp; Full-Stack</span></p>
+      <!-- ============================== HERO: live system lab ============================== -->
+      <section class="hero-lab" id="top" aria-labelledby="hero-title">
+        <div class="container lab-grid">
+          <div class="lab-copy">
+            <p class="status status-dark"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Offen für Junior-Positionen · Backend &amp; Full-Stack</span></p>
             <h1 id="hero-title" data-i18n="hero.title">Ich entwickle zuverlässige Systeme für den E-Commerce.</h1>
             <p class="lead" data-i18n="hero.lead">
               Softwareentwickler mit Schwerpunkt Backend und Full-Stack. Mit Go, Python und TypeScript baue ich
@@ -100,33 +105,50 @@
                 <span data-i18n="hero.cta.work">Projekte ansehen</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
-              <a class="btn btn-outline" href="cv/pdf/Engjell-Mustafa-Lebenslauf-DE.pdf" data-cv target="_blank" rel="noopener">
+              <a class="btn btn-ghost" href="cv/pdf/Engjell-Mustafa-Lebenslauf-DE.pdf" data-cv target="_blank" rel="noopener">
                 <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
                 <span data-i18n="hero.cta.cv">Lebenslauf (PDF)</span>
               </a>
             </div>
-            <ul class="social">
+            <ul class="social social-dark">
               <li><a href="https://github.com/engjellm2000" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/engjell-mustafa" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a></li>
               <li><a href="mailto:engjellm2000@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>engjellm2000@gmail.com</a></li>
             </ul>
+            <p class="lab-hint" data-i18n="lab.hint">Probieren Sie es aus: Lösen Sie im Live-System eine Bestellung aus und verfolgen Sie jedes Ereignis durch zehn Services.</p>
           </div>
 
-          <aside class="glance" aria-labelledby="glance-title">
-            <p class="glance-title" id="glance-title" data-i18n="glance.title">Auf einen Blick</p>
-            <dl class="stats">
-              <div><dt data-i18n="glance.projects">Öffentliche Projekte auf GitHub</dt><dd>4</dd></div>
-              <div><dt data-i18n="glance.services">Go-Microservices in ShopClass</dt><dd>20</dd></div>
-              <div><dt data-i18n="glance.grade">B.Sc. Informatik, Note (von 10)</dt><dd data-i18n="glance.grade.value">8,45</dd></div>
-              <div><dt data-i18n="glance.langs">Arbeitssprachen</dt><dd>DE · EN · SQ</dd></div>
-            </dl>
-            <div class="glance-stack">
-              <p data-i18n="glance.stack">Kern-Stack</p>
-              <ul class="chips">
-                <li>Go</li><li>Python</li><li>TypeScript</li><li>PostgreSQL</li><li>Kafka</li><li>Docker</li><li>Kubernetes</li><li>React</li>
-              </ul>
+          <div class="lab" id="lab">
+            <div class="lab-head">
+              <span class="lab-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p id="lab-title"><span>shopclass</span> · <span data-i18n="lab.title">Event-Flow, vereinfacht</span></p>
+              <span class="lab-state" id="lab-state">bereit</span>
             </div>
-          </aside>
+            <div class="lab-stage" id="lab-stage">
+              <svg id="lab-svg" role="img" data-i18n-aria="lab.aria" aria-label="Vereinfachte Architektur von ShopClass: zehn Services, die über Kafka Ereignisse austauschen"></svg>
+            </div>
+            <div class="lab-controls" role="group" data-i18n-aria="lab.controls" aria-label="Szenario wählen">
+              <button class="lab-btn lab-btn-primary" type="button" data-scenario="order"><span class="lab-key">1</span><span data-i18n="lab.order">Bestellung auslösen</span></button>
+              <button class="lab-btn" type="button" data-scenario="duplicate"><span class="lab-key">2</span><span data-i18n="lab.duplicate">Webhook doppelt senden</span></button>
+              <button class="lab-btn" type="button" data-scenario="fraud"><span class="lab-key">3</span><span data-i18n="lab.fraud">Betrugsverdacht</span></button>
+            </div>
+            <ol class="lab-log" id="lab-log" aria-live="polite" data-i18n-aria="lab.log" aria-label="Ereignisprotokoll"></ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== METRICS (live from GitHub) ============================== -->
+      <section class="metrics" data-i18n-aria="metrics.aria" aria-label="Kennzahlen">
+        <div class="container metrics-grid">
+          <div class="metric"><b class="count" data-to="4">4</b><span data-i18n="metrics.repos">öffentliche Projekte auf GitHub</span></div>
+          <div class="metric"><b class="count" data-to="20">20</b><span data-i18n="metrics.services">Go-Microservices in ShopClass</span></div>
+          <div class="metric"><b id="m-code">5,7 MB</b><span data-i18n="metrics.code">Quellcode in den Repositories</span></div>
+          <div class="metric"><b data-i18n="glance.grade.value">8,45</b><span data-i18n="metrics.grade">B.Sc. Informatik (Note von 10)</span></div>
+          <div class="metric metric-langs">
+            <div class="langbar" id="langbar" role="img" data-i18n-aria="metrics.langbar" aria-label="Anteil der Programmiersprachen"></div>
+            <div class="langlegend" id="langlegend"></div>
+            <span class="langnote"><i class="live-dot" id="live-dot" aria-hidden="true"></i><span id="langnote" data-i18n="metrics.static">Sprachen über alle Repositories · Stand Dezember 2026</span></span>
+          </div>
         </div>
       </section>
 
@@ -151,12 +173,18 @@
               <ul class="chips chips-muted">
                 <li>Go</li><li>Kafka</li><li>PostgreSQL</li><li>Redis</li><li>Next.js</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Prometheus</li>
               </ul>
+              <div class="repo-live" data-repo="pantreg-go-kafka-event-driven-microservices-platform"></div>
               <a class="link-arrow" href="https://github.com/engjellm2000/pantreg-go-kafka-event-driven-microservices-platform" target="_blank" rel="noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="p.source">Quellcode auf GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
               </a>
             </div>
 
             <div class="project-body">
+              <div class="ptabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Ansicht wählen">
+                <button class="ptab" role="tab" type="button" aria-selected="true" aria-controls="shopclass-arch" id="shopclass-tab-arch"><span data-i18n="tabs.arch">Architektur &amp; Ergebnis</span></button>
+                <button class="ptab" role="tab" type="button" aria-selected="false" aria-controls="shopclass-code" id="shopclass-tab-code"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg><span data-i18n="tabs.code">Code ansehen</span></button>
+              </div>
+              <div class="ppanel" role="tabpanel" id="shopclass-arch" aria-labelledby="shopclass-tab-arch">
               <figure class="diagram">
                 <svg viewBox="0 0 640 300" role="img" aria-labelledby="d1-title">
                   <title id="d1-title">ShopClass architecture: web client and payment provider connect through an API gateway to 20 Go services, which communicate via Apache Kafka.</title>
@@ -205,6 +233,49 @@
                   </ul>
                 </div>
               </div>
+                          </div>
+              <div class="ppanel" role="tabpanel" id="shopclass-code" aria-labelledby="shopclass-tab-code" hidden>
+                <div class="codecard">
+                  <div class="codehead"><span class="codefile">platform/idempotency/store.go</span><span class="codelines"><span data-i18n="code.lines">Zeilen</span> 39–73</span></div>
+                  <pre><code class="language-go">// ReplayOrReserve atomically creates or loads a scoped idempotency record.
+// A zero response status means the original request is still in progress.
+func ReplayOrReserve(tx pgx.Tx, ctx context.Context, principalID, endpoint, key, requestHash string) (Result, bool, bool, bool, error) {
+    tag, err := tx.Exec(ctx,
+        `INSERT INTO idempotency_records(principal_id,endpoint,idempotency_key,request_hash,response_status,response_body)
+         VALUES($1,$2,$3,$4,0,NULL)
+         ON CONFLICT(principal_id,endpoint,idempotency_key) DO NOTHING`,
+        principalID, endpoint, key, requestHash)
+    if err != nil {
+        return Result{}, false, false, false, err
+    }
+    if tag.RowsAffected() == 1 {
+        return Result{RequestHash: requestHash, Status: 0}, false, false, false, nil
+    }
+
+    var result Result
+    var status int
+    err = tx.QueryRow(ctx,
+        `SELECT request_hash,response_status,response_body
+           FROM idempotency_records
+          WHERE principal_id=$1 AND endpoint=$2 AND idempotency_key=$3
+          FOR UPDATE`,
+        principalID, endpoint, key).Scan(&amp;result.RequestHash, &amp;status, &amp;result.Body)
+    if err != nil {
+        return Result{}, false, false, false, err
+    }
+    result.Status = status
+    if result.RequestHash != requestHash {
+        return result, false, true, false, nil
+    }
+    if result.Status == 0 {
+        return result, false, false, true, nil
+    }
+    return result, true, false, false, nil
+}</code></pre>
+                </div>
+                <p class="code-note" data-i18n="code.p1">Ein Zahlungs-Webhook kann mehrfach ankommen. Diese Funktion reserviert jeden Idempotency-Key atomar in PostgreSQL: Neue Anfragen werden ausgeführt, Wiederholungen bekommen die gespeicherte Antwort, und derselbe Key mit anderem Inhalt wird als Konflikt erkannt.</p>
+                <a class="link-arrow" href="https://github.com/engjellm2000/pantreg-go-kafka-event-driven-microservices-platform/blob/main/platform/idempotency/store.go#L39-L73" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="code.open">Datei auf GitHub öffnen</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a>
+              </div>
             </div>
           </article>
 
@@ -217,12 +288,18 @@
               <ul class="chips chips-muted">
                 <li>Go</li><li>PostgreSQL</li><li>React</li><li>Vite</li><li>Stripe</li><li>Kafka</li><li>Gemini API</li><li>Grafana</li>
               </ul>
+              <div class="repo-live" data-repo="mitte-marketplace"></div>
               <a class="link-arrow" href="https://github.com/engjellm2000/mitte-marketplace" target="_blank" rel="noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="p.source">Quellcode auf GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
               </a>
             </div>
 
             <div class="project-body">
+              <div class="ptabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Ansicht wählen">
+                <button class="ptab" role="tab" type="button" aria-selected="true" aria-controls="mitte-arch" id="mitte-tab-arch"><span data-i18n="tabs.arch">Architektur &amp; Ergebnis</span></button>
+                <button class="ptab" role="tab" type="button" aria-selected="false" aria-controls="mitte-code" id="mitte-tab-code"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg><span data-i18n="tabs.code">Code ansehen</span></button>
+              </div>
+              <div class="ppanel" role="tabpanel" id="mitte-arch" aria-labelledby="mitte-tab-arch">
               <figure class="diagram">
                 <svg viewBox="0 0 640 300" role="img" aria-labelledby="d2-title">
                   <title id="d2-title">MITTE architecture: a React storefront talks to a Go modular monolith with catalog, accounts, cart, checkout, OMS and AI assistant modules, backed by PostgreSQL with an outbox relay to Kafka, plus Stripe and Google Gemini integrations.</title>
@@ -272,6 +349,48 @@
                   </ul>
                 </div>
               </div>
+                          </div>
+              <div class="ppanel" role="tabpanel" id="mitte-code" aria-labelledby="mitte-tab-code" hidden>
+                <div class="codecard">
+                  <div class="codehead"><span class="codefile">internal/checkout/service.go</span><span class="codelines"><span data-i18n="code.lines">Zeilen</span> 59–127</span></div>
+                  <pre><code class="language-go">func (s *Service) Execute(ctx context.Context, sessionToken, idempotencyKey string, customerID int64, input commerce.CheckoutInput) (commerce.CheckoutResult, error) {
+    commerce.NormalizeCheckoutInput(&amp;input)
+    if input.PaymentMethod == &quot;&quot; {
+        input.PaymentMethod = &quot;stripe&quot;
+    }
+    if !commerce.ValidCheckoutInput(input) {
+        return commerce.CheckoutResult{}, ErrInvalidInput
+    }
+    if err := s.validatePaymentMethod(input.PaymentMethod); err != nil {
+        return commerce.CheckoutResult{}, err
+    }
+    result, err := s.orders.CheckoutForCustomer(ctx, sessionToken, idempotencyKey, customerID, input)
+    if err != nil {
+        return commerce.CheckoutResult{}, err
+    }
+    if result.PaymentMethod != &quot;&quot; &amp;&amp; result.PaymentMethod != input.PaymentMethod {
+        return commerce.CheckoutResult{}, ErrPaymentMethodChanged
+    }
+    if result.CheckoutURL != &quot;&quot; {
+        return result, nil
+    }
+
+
+    // … create the payment session for the chosen method (Stripe, transfer, invoice) …
+
+    if operationErr != nil {
+        if markErr := s.orders.MarkCheckoutSagaRetryable(ctx, result.OrderID, &quot;checkout preparation failed&quot;); markErr != nil {
+            return commerce.CheckoutResult{}, errors.Join(operationErr, fmt.Errorf(&quot;persist checkout retry state: %w&quot;, markErr))
+        }
+        return commerce.CheckoutResult{}, operationErr
+    }
+    result.SagaStatus = &quot;awaiting_payment&quot;
+    return result, nil
+}</code></pre>
+                </div>
+                <p class="code-note" data-i18n="code.p2">Der Checkout ist ein Anwendungsdienst mit Ports: Eingaben prüfen, Bestellung idempotent anlegen, Zahlungssitzung erzeugen. Scheitert das, wird die Saga als wiederholbar markiert, statt dass die Bestellung stillschweigend verloren geht.</p>
+                <a class="link-arrow" href="https://github.com/engjellm2000/mitte-marketplace/blob/main/internal/checkout/service.go#L59-L127" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="code.open">Datei auf GitHub öffnen</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a>
+              </div>
             </div>
           </article>
 
@@ -284,12 +403,18 @@
               <ul class="chips chips-muted">
                 <li>Python</li><li>FastAPI</li><li>DuckDB</li><li>PostgreSQL</li><li>Supabase</li><li>Docker</li><li>pytest</li>
               </ul>
+              <div class="repo-live" data-repo="data-analyst-agent"></div>
               <a class="link-arrow" href="https://github.com/engjellm2000/data-analyst-agent" target="_blank" rel="noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="p.source">Quellcode auf GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
               </a>
             </div>
 
             <div class="project-body">
+              <div class="ptabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Ansicht wählen">
+                <button class="ptab" role="tab" type="button" aria-selected="true" aria-controls="bi-agent-arch" id="bi-agent-tab-arch"><span data-i18n="tabs.arch">Architektur &amp; Ergebnis</span></button>
+                <button class="ptab" role="tab" type="button" aria-selected="false" aria-controls="bi-agent-code" id="bi-agent-tab-code"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg><span data-i18n="tabs.code">Code ansehen</span></button>
+              </div>
+              <div class="ppanel" role="tabpanel" id="bi-agent-arch" aria-labelledby="bi-agent-tab-arch">
               <figure class="diagram">
                 <svg viewBox="0 0 640 300" role="img" aria-labelledby="d3-title">
                   <title id="d3-title">BI Agent pipeline: data sources load into DuckDB, a detector finds anomalies, a bounded investigator runs read-only SQL under guardrails, and a reporter produces evidence-linked reports in the web UI.</title>
@@ -332,6 +457,28 @@
                   </ul>
                 </div>
               </div>
+                          </div>
+              <div class="ppanel" role="tabpanel" id="bi-agent-code" aria-labelledby="bi-agent-tab-code" hidden>
+                <div class="codecard">
+                  <div class="codehead"><span class="codefile">agent/guardrails.py</span><span class="codelines"><span data-i18n="code.lines">Zeilen</span> 38–51</span></div>
+                  <pre><code class="language-python">def validate_select_sql(sql: str) -&gt; str:
+    &quot;&quot;&quot;Allow a single read-only SELECT/CTE query; reject comments and mutation.&quot;&quot;&quot;
+    normalized = sql.strip()
+    if not normalized:
+        raise GuardrailError(&quot;SQL cannot be empty&quot;)
+    if &quot;;&quot; in normalized.rstrip(&quot;;&quot;) or &quot;--&quot; in normalized or &quot;/*&quot; in normalized:
+        raise GuardrailError(&quot;Multiple statements and SQL comments are not allowed&quot;)
+    first = re.match(r&quot;^\s*([a-zA-Z]+)&quot;, normalized)
+    if not first or first.group(1).upper() not in {&quot;SELECT&quot;, &quot;WITH&quot;}:
+        raise GuardrailError(&quot;Only SELECT queries are allowed&quot;)
+    forbidden = re.compile(r&quot;\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|COPY|ATTACH|DETACH|INSTALL|LOAD|CALL|PRAGMA|EXPORT|IMPORT|VACUUM)\b&quot;, re.I)
+    if forbidden.search(normalized):
+        raise GuardrailError(&quot;Query contains a prohibited SQL operation&quot;)
+    return normalized.rstrip(&quot;;&quot;)</code></pre>
+                </div>
+                <p class="code-note" data-i18n="code.p3">Bevor eine Analyse-Abfrage die Datenbank erreicht, prüft dieser Wächter: genau eine lesende SELECT- oder WITH-Abfrage, keine Kommentare, keine schreibenden Befehle.</p>
+                <a class="link-arrow" href="https://github.com/engjellm2000/data-analyst-agent/blob/main/agent/guardrails.py#L38-L51" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="code.open">Datei auf GitHub öffnen</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a>
+              </div>
             </div>
           </article>
 
@@ -344,12 +491,18 @@
               <ul class="chips chips-muted">
                 <li>TypeScript</li><li>Node.js</li><li>React</li><li>RabbitMQ</li><li>Elasticsearch</li><li>Redis</li><li>Kubernetes</li><li>AWS</li><li>Jenkins</li>
               </ul>
+              <div class="repo-live" data-repo="ecommerce-app"></div>
               <a class="link-arrow" href="https://github.com/engjellm2000/ecommerce-app" target="_blank" rel="noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="p.source">Quellcode auf GitHub</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
               </a>
             </div>
 
             <div class="project-body">
+              <div class="ptabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Ansicht wählen">
+                <button class="ptab" role="tab" type="button" aria-selected="true" aria-controls="thesis-arch" id="thesis-tab-arch"><span data-i18n="tabs.arch">Architektur &amp; Ergebnis</span></button>
+                <button class="ptab" role="tab" type="button" aria-selected="false" aria-controls="thesis-code" id="thesis-tab-code"><svg class="icon" aria-hidden="true"><use href="#i-code" /></svg><span data-i18n="tabs.code">Code ansehen</span></button>
+              </div>
+              <div class="ppanel" role="tabpanel" id="thesis-arch" aria-labelledby="thesis-tab-arch">
               <figure class="diagram">
                 <svg viewBox="0 0 640 300" role="img" aria-labelledby="d4-title">
                   <title id="d4-title">Thesis architecture: a React frontend calls an API gateway, which routes to seven Node.js services that communicate through RabbitMQ, deployed on Kubernetes with Jenkins pipelines and Elastic APM monitoring.</title>
@@ -395,6 +548,32 @@
                     <li>Gemeinsame TypeScript-Bibliothek als npm-Paket für alle Services</li>
                   </ul>
                 </div>
+              </div>
+                          </div>
+              <div class="ppanel" role="tabpanel" id="thesis-code" aria-labelledby="thesis-tab-code" hidden>
+                <div class="codecard">
+                  <div class="codehead"><span class="codefile">server/orders/src/queues/order.producer.ts</span><span class="codelines"><span data-i18n="code.lines">Zeilen</span> 9–26</span></div>
+                  <pre><code class="language-typescript">export const publishDirectMessage = async (
+  channel: Channel,
+  exchangeName: string,
+  routingKey: string,
+  message: string,
+  logMessage: string
+): Promise&lt;void&gt; =&gt; {
+  try {
+    if (!channel) {
+      channel = (await createConnection()) as Channel;
+    }
+    await channel.assertExchange(exchangeName, &#x27;direct&#x27;);
+    channel.publish(exchangeName, routingKey, Buffer.from(message));
+    log.info(logMessage);
+  } catch (error) {
+    log.log(&#x27;error&#x27;, &#x27;OrderService OrderServiceProducer publishDirectMessage() method:&#x27;, error);
+  }
+};</code></pre>
+                </div>
+                <p class="code-note" data-i18n="code.p4">Der Order-Service veröffentlicht Ereignisse über einen RabbitMQ-Direct-Exchange. Fehlt der Kanal, wird die Verbindung neu aufgebaut; jeder Schritt wird zentral in Elasticsearch protokolliert.</p>
+                <a class="link-arrow" href="https://github.com/engjellm2000/ecommerce-app/blob/main/server/orders/src/queues/order.producer.ts#L9-L26" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-i18n="code.open">Datei auf GitHub öffnen</span><svg class="icon" aria-hidden="true"><use href="#i-external" /></svg></a>
               </div>
             </div>
           </article>
@@ -575,7 +754,19 @@
       </div>
     </footer>
 
+    <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+    <dialog class="cmd" id="cmd" data-i18n-aria="cmd.title" aria-label="Befehlspalette">
+      <div class="cmd-box">
+        <div class="cmd-input"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg><input id="cmd-q" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="cmd.placeholder" placeholder="Wohin möchten Sie? Projekte, Lebenslauf, Kontakt …" /><kbd>Esc</kbd></div>
+        <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+        <p class="cmd-foot" data-i18n="cmd.foot">↑ ↓ auswählen · Enter öffnen · Esc schließen</p>
+      </div>
+    </dialog>
+
     <script src="i18n.js"></script>
     <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" defer></script>
+    <script src="lab.js" defer></script>
   </body>
 </html>

@@ -14,3 +14,10 @@ Inline SVG in index.html, language-neutral labels, styled by the `.d-*` classes 
 
 ## Interaction
 Sticky header, active-section highlighting, mobile menu, subtle reveal on scroll; all motion disabled under prefers-reduced-motion.
+
+## v3 additions
+- Hero is a dark "live system lab": an SVG simulation of ShopClass (10 services around a Kafka bus) with three scenarios (order, duplicate webhook, fraud review) and a terminal-style event log. Logic in lab.js; autoplays once, ambient metrics events while idle, respects prefers-reduced-motion.
+- Metrics strip with language shares and code size fetched live from the GitHub API (static fallback, 1 h session cache).
+- Each project has tabs: architecture & results / real code excerpt (highlight.js, link to exact lines on GitHub).
+- Command palette on Ctrl/Cmd+K. Header switches to a dark variant over the hero.
+- Scroll-based fallbacks so nothing depends solely on IntersectionObserver.

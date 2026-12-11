@@ -84,6 +84,34 @@
       "ba.title": "Returns process in online retail",
       "ba.text": "As-is and to-be process in BPMN 2.0, data analysis with SQL, root-cause analysis, requirements and user stories. Model result: refunds after 5.9 instead of 15.2 days.",
       "ba.cta": "View case study (in German)",
+      "lab.hint": "Try it: place an order in the live system and follow every event through ten services.",
+      "lab.title": "event flow, simplified",
+      "lab.aria": "Simplified ShopClass architecture: ten services exchanging events through Kafka",
+      "lab.controls": "Choose a scenario",
+      "lab.order": "Place an order",
+      "lab.duplicate": "Send webhook twice",
+      "lab.fraud": "Fraud suspicion",
+      "lab.log": "Event log",
+      "metrics.aria": "Key figures",
+      "metrics.repos": "public projects on GitHub",
+      "metrics.services": "Go microservices in ShopClass",
+      "metrics.code": "source code in the repositories",
+      "metrics.grade": "B.Sc. Computer Science (grade of 10)",
+      "metrics.langbar": "Share of programming languages",
+      "metrics.static": "Languages across all repositories · as of December 2026",
+      "cmd.open": "Open command palette",
+      "cmd.title": "Command palette",
+      "cmd.placeholder": "Where to? Projects, CV, contact …",
+      "cmd.foot": "↑ ↓ select · Enter open · Esc close",
+      "tabs.aria": "Choose view",
+      "tabs.arch": "Architecture &amp; results",
+      "tabs.code": "View code",
+      "code.lines": "Lines",
+      "code.open": "Open file on GitHub",
+      "code.p1": "A payment webhook can arrive more than once. This function reserves every idempotency key atomically in PostgreSQL: new requests run, retries get the stored response, and the same key with a different body is detected as a conflict.",
+      "code.p2": "Checkout is an application service with ports: validate input, create the order idempotently, create the payment session. If that fails, the saga is marked as retryable instead of the order silently getting lost.",
+      "code.p3": "Before an analysis query reaches the database, this guard checks it: exactly one read-only SELECT or WITH query, no comments, no write statements.",
+      "code.p4": "The order service publishes events through a RabbitMQ direct exchange. If the channel is missing, the connection is rebuilt; every step is logged centrally in Elasticsearch.",
       "p4.title": "Services marketplace",
       "p4.tagline": "Microservice platform with Node.js, RabbitMQ and Kubernetes on AWS.",
       "p4.challenge": "A platform for buying and selling services with offers, orders, reviews and real-time chat — independently deployable and observable in operation.",
@@ -204,6 +232,34 @@
       "ba.title": "Procesi i kthimeve në tregtinë online",
       "ba.text": "Procesi aktual dhe i synuar në BPMN 2.0, analizë të dhënash me SQL, analizë e shkaqeve, kërkesa dhe user stories. Rezultati i modelit: rimbursim pas 5,9 ditësh në vend të 15,2.",
       "ba.cta": "Shiko studimin e rastit (në gjermanisht)",
+      "lab.hint": "Provojeni: nisni një porosi në sistemin live dhe ndiqni çdo ngjarje nëpër dhjetë shërbime.",
+      "lab.title": "rrjedha e ngjarjeve, e thjeshtuar",
+      "lab.aria": "Arkitektura e thjeshtuar e ShopClass: dhjetë shërbime që shkëmbejnë ngjarje përmes Kafka",
+      "lab.controls": "Zgjidhni një skenar",
+      "lab.order": "Nis një porosi",
+      "lab.duplicate": "Dërgo webhook dy herë",
+      "lab.fraud": "Dyshim për mashtrim",
+      "lab.log": "Regjistri i ngjarjeve",
+      "metrics.aria": "Shifrat kryesore",
+      "metrics.repos": "projekte publike në GitHub",
+      "metrics.services": "mikroshërbime Go në ShopClass",
+      "metrics.code": "kod burimor në repository",
+      "metrics.grade": "B.Sc. Shkenca Kompjuterike (nota nga 10)",
+      "metrics.langbar": "Pjesa e gjuhëve të programimit",
+      "metrics.static": "Gjuhët në të gjitha repository-t · gjendja dhjetor 2026",
+      "cmd.open": "Hap paletën e komandave",
+      "cmd.title": "Paleta e komandave",
+      "cmd.placeholder": "Ku dëshironi të shkoni? Projektet, CV, kontakti …",
+      "cmd.foot": "↑ ↓ zgjidh · Enter hap · Esc mbyll",
+      "tabs.aria": "Zgjidh pamjen",
+      "tabs.arch": "Arkitektura &amp; rezultatet",
+      "tabs.code": "Shiko kodin",
+      "code.lines": "Rreshtat",
+      "code.open": "Hap skedarin në GitHub",
+      "code.p1": "Një webhook pagese mund të vijë më shumë se një herë. Ky funksion rezervon çdo çelës idempotence në mënyrë atomike në PostgreSQL: kërkesat e reja ekzekutohen, përsëritjet marrin përgjigjen e ruajtur, dhe i njëjti çelës me përmbajtje tjetër njihet si konflikt.",
+      "code.p2": "Checkout-i është shërbim aplikacioni me porta: kontrollon hyrjen, krijon porosinë në mënyrë idempotente dhe krijon sesionin e pagesës. Nëse kjo dështon, saga shënohet si e përsëritshme, në vend që porosia të humbasë pa u vënë re.",
+      "code.p3": "Para se një pyetje analize të arrijë në bazën e të dhënave, ky kontrollues verifikon: saktësisht një pyetje SELECT ose WITH vetëm për lexim, pa komente, pa komanda shkrimi.",
+      "code.p4": "Shërbimi i porosive publikon ngjarje përmes një direct exchange në RabbitMQ. Nëse kanali mungon, lidhja rindërtohet; çdo hap regjistrohet në mënyrë qendrore në Elasticsearch.",
       "p4.title": "Treg shërbimesh",
       "p4.tagline": "Platformë mikroshërbimesh me Node.js, RabbitMQ dhe Kubernetes në AWS.",
       "p4.challenge": "Një platformë për blerjen dhe shitjen e shërbimeve me oferta, porosi, vlerësime dhe chat në kohë reale — e vendosshme në mënyrë të pavarur dhe e monitorueshme gjatë operimit.",
@@ -269,6 +325,7 @@
   document.querySelectorAll("[data-i18n]").forEach((el) => { de[el.dataset.i18n] = el.innerHTML; });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => { de[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
   document.querySelectorAll("[data-i18n-content]").forEach((el) => { de[el.dataset.i18nContent] = el.getAttribute("content"); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { de[el.dataset.i18nPlaceholder] = el.getAttribute("placeholder"); });
   STRINGS.de = de;
   LANGS.forEach((l) => Object.assign(STRINGS[l], EXTRA[l]));
 
@@ -295,6 +352,10 @@
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
       const v = dict[el.dataset.i18nAria];
       if (v !== undefined) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const v = dict[el.dataset.i18nPlaceholder];
+      if (v !== undefined) el.setAttribute("placeholder", v);
     });
     document.querySelectorAll("[data-i18n-content]").forEach((el) => {
       const v = dict[el.dataset.i18nContent];
