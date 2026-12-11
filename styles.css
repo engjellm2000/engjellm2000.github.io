@@ -1265,3 +1265,10 @@ dialog.cmd::backdrop { background: rgba(5, 7, 12, 0.55); backdrop-filter: blur(4
 .metric .langlegend b { color: var(--muted); font: 500 13px/1.4 var(--font); letter-spacing: 0; }
 .project > *, .ppanel, .project-body { min-width: 0; }
 @media (max-width: 1080px) { .project { grid-template-columns: minmax(0, 1fr); } }
+.nav a, .cmd-btn kbd { white-space: nowrap; }
+@media (max-width: 1100px) { .cmd-btn kbd { display: none; } }
+@media (min-width: 861px) and (max-width: 1020px) {
+  .header-inner { gap: 16px; }
+  .brand-name { display: none; }
+  .nav a { padding: 8px 9px; font-size: 14.5px; }
+}
