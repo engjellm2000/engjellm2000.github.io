@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-video-recorder",
+  "private": true,
+  "type": "module",
+  "description": "Records the project videos for the portfolio from the real, locally running projects.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "record": "node record.mjs"
+  }
+}

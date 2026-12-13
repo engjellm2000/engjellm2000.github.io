@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>trace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=block">
+<style>
+  :root { --ink: #f3f5fb; --text: #d3d8e6; --muted: #9aa2b8; --faint: #6f778d; --event: #7d93ff; --call: #f5b544; --db: #3ddc97;
+          --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: var(--ink);
+    background: radial-gradient(900px 620px at 36% 54%, rgba(79,109,255,.20), transparent 62%),
+                radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.2px) 0 0 / 28px 28px, #05060a; }
+  #__vc { display: none !important; }
+  canvas { position: absolute; inset: 0; width: 1280px; height: 800px; }
+  .head { position: absolute; left: 56px; top: 34px; }
+  .kicker { font: 500 13px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .kicker::before { content: ""; width: 30px; height: 2px; border-radius: 2px; background: #4f6dff; }
+  .title { font: 700 30px/1 var(--mono); margin-top: 14px; letter-spacing: -.01em; }
+  .title span { color: var(--call); }
+  .stats { position: absolute; right: 40px; top: 30px; display: flex; gap: 28px; }
+  .stat b { display: block; font: 700 36px/1 "Bricolage Grotesque", "Segoe UI Variable Display", system-ui, sans-serif; letter-spacing: -.02em; }
+  .stat span { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .08em; }
+  .log { position: absolute; left: 892px; right: 40px; top: 118px; bottom: 86px; border: 1px solid rgba(255,255,255,.09);
+         border-radius: 16px; background: rgba(12,14,22,.72); padding: 16px 16px 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .log h2 { margin: 0 0 12px; font: 600 12px/1 var(--mono); letter-spacing: .12em; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .log h2 i { width: 8px; height: 8px; border-radius: 50%; background: var(--db); box-shadow: 0 0 10px var(--db); }
+  .lines { display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; flex: 1; overflow: hidden; }
+  .line { font: 500 12px/1.35 var(--mono); color: var(--text); display: grid; grid-template-columns: 52px 1fr; column-gap: 8px;
+          animation: in .35s cubic-bezier(.2,.8,.2,1); }
+  .line .t { color: var(--faint); text-align: right; }
+  .line .who { color: var(--event); }
+  .line.call .who { color: var(--call); }
+  .line .what { color: var(--ink); font-weight: 650; }
+  .line .n { color: var(--muted); }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .legend { position: absolute; left: 56px; bottom: 74px; display: flex; gap: 22px; font: 500 12.5px/1 var(--mono); color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .clock { position: absolute; left: 892px; right: 40px; bottom: 34px; font: 600 22px/1 var(--mono); color: var(--ink); text-align: right; }
+  .clock small { color: var(--muted); font-size: 13px; font-weight: 500; margin-right: 8px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1200"></canvas>
+<div class="head"><div class="kicker" id="kicker"></div><div class="title" id="title"></div></div>
+<div class="stats" id="stats"></div>
+<section class="log"><h2><i></i><span>commerce.*.v1</span></h2><div class="lines" id="lines"></div></section>
+<div class="legend"><span style="--c:#7d93ff">Kafka</span><span style="--c:#f5b544">HTTP · gRPC</span><span style="--c:#3ddc97">PostgreSQL</span></div>
+<div class="clock"><small>t =</small><span id="clock">0.0 ms</span></div>
+<script>
+const M = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const ORDER = ["gateway", "checkout", "pricing", "orders", "fraud", "inventory", "payments", "fulfilment", "order-processing", "notifications", "invoicing", "commissions", "reviews", "analytics"];
+const services = [...ORDER.filter((s) => M.services.includes(s)), ...M.services.filter((s) => !ORDER.includes(s))];
+const CX = 452, CY = 430, RX = 352, RY = 252, HUB = 66, NW = 140, NH = 40;
+const pos = {};
+services.forEach((s, i) => { const a = Math.PI + (i * 2 * Math.PI) / services.length; pos[s] = { x: CX + RX * Math.cos(a), y: CY + RY * Math.sin(a) }; });
+pos.client = { x: -40, y: pos.gateway ? pos.gateway.y : CY };
+
+const LEAD = 600, PLAY = 8800, TAIL = 1500, K = PLAY / Math.max(M.end, 1), HOP = 380;
+const A = (t) => LEAD + t * K;
+
+document.getElementById("kicker").textContent = "Jaeger · trace " + M.traceID.slice(0, 16);
+document.getElementById("title").innerHTML = '<span>POST</span> /v1/checkouts';
+document.getElementById("stats").innerHTML = [[M.services.length, "services"], [M.events.length, "events"], [M.spans, "spans"], [Math.round(M.end), "ms"]]
+  .map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+// Everything that happens, in animation time.
+const packets = [], lights = [], pulses = [], logs = [], hubLabels = [];
+for (const c of M.calls) {
+  if (!pos[c.to]) continue;
+  const at = A(c.t);
+  packets.push({ from: pos[c.from] || pos.client, to: pos[c.to], start: at - HOP, end: at, color: "#f5b544" });
+  lights.push({ s: c.to, start: at, end: at + Math.max(520, c.d * K), color: "#f5b544" });
+  logs.push({ at: at - HOP, cls: "call", t: c.t, who: (c.from === "client" ? "browser" : c.from) + " → " + c.to, what: c.op, n: "" });
+}
+for (const e of M.events) {
+  const arrivals = e.consumers.map((c) => A(c.t));
+  const leaveHub = Math.min(...arrivals) - HOP;
+  const leaveProducer = leaveHub - HOP;
+  packets.push({ from: pos[e.producer], to: { x: CX, y: CY }, start: leaveProducer, end: leaveHub, color: "#7d93ff", big: true });
+  pulses.push({ start: leaveHub });
+  hubLabels.push({ start: leaveHub, text: e.type.split(".").pop() });
+  lights.push({ s: e.producer, start: leaveProducer, end: leaveProducer + 420, color: "#7d93ff", ring: true });
+  e.consumers.forEach((c, i) => {
+    const at = A(c.t);
+    packets.push({ from: { x: CX, y: CY }, to: pos[c.service], start: at - HOP, end: at, color: "#7d93ff" });
+    lights.push({ s: c.service, start: at, end: at + Math.max(560, c.d * K), color: "#7d93ff" });
+  });
+  logs.push({ at: leaveProducer, cls: "", t: Math.max(0, e.t), who: e.producer, what: e.type.split(".").pop(), n: "→ " + e.consumers.length });
+}
+const writes = M.writes.map((w) => ({ s: w.service, start: A(w.t) }));
+logs.sort((a, b) => a.at - b.at);
+hubLabels.sort((a, b) => a.start - b.start);
+
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+g.scale(1.5, 1.5);
+const sprites = {};
+function halo(color) {
+  if (sprites[color]) return sprites[color];
+  const c = document.createElement("canvas"); c.width = c.height = 96; const x = c.getContext("2d");
+  const r = x.createRadialGradient(48, 48, 0, 48, 48, 48); r.addColorStop(0, color); r.addColorStop(0.25, color + "aa"); r.addColorStop(1, color + "00");
+  x.fillStyle = r; x.fillRect(0, 0, 96, 96); return (sprites[color] = c);
+}
+const hubGlow = (() => { const r = g.createRadialGradient(CX, CY, 4, CX, CY, HUB + 30);
+  r.addColorStop(0, "rgba(79,109,255,.55)"); r.addColorStop(0.55, "rgba(79,109,255,.16)"); r.addColorStop(1, "rgba(79,109,255,0)"); return r; })();
+const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function edge(p, q) { // point where the segment p→q leaves node p's box (or the hub)
+  if (p.x === CX && p.y === CY) { const d = Math.hypot(q.x - p.x, q.y - p.y); return { x: p.x + ((q.x - p.x) / d) * HUB, y: p.y + ((q.y - p.y) / d) * HUB }; }
+  const dx = q.x - p.x, dy = q.y - p.y; const s = Math.min(Math.abs((NW / 2) / (dx || 1e-9)), Math.abs((NH / 2) / (dy || 1e-9)));
+  return { x: p.x + dx * s, y: p.y + dy * s };
+}
+
+let t0 = null, logged = 0, done;
+window.__done = new Promise((r) => (done = r));
+const lines = document.getElementById("lines"), clock = document.getElementById("clock");
+
+function frame(now) {
+  if (t0 === null) t0 = now;
+  const a = now - t0;
+  draw(a);
+  if (a < LEAD + PLAY + TAIL) requestAnimationFrame(frame); else done(true);
+}
+function draw(a) {
+  g.clearRect(0, 0, 1280, 800);
+  // spokes
+  g.lineWidth = 1;
+  for (const s of services) { const p = pos[s]; const e1 = edge({ x: CX, y: CY }, p), e2 = edge(p, { x: CX, y: CY }); g.strokeStyle = "rgba(125,147,255,.13)"; g.beginPath(); g.moveTo(e1.x, e1.y); g.lineTo(e2.x, e2.y); g.stroke(); }
+  // hub
+  const pulse = pulses.filter((p) => a >= p.start && a < p.start + 900);
+  g.fillStyle = hubGlow; g.beginPath(); g.arc(CX, CY, HUB + 30, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "rgba(10,12,22,.95)"; g.strokeStyle = "rgba(125,147,255,.7)"; g.lineWidth = 1.6; g.beginPath(); g.arc(CX, CY, HUB, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.save(); g.translate(CX, CY); g.rotate(a / 4000); g.setLineDash([3, 7]); g.strokeStyle = "rgba(125,147,255,.45)"; g.beginPath(); g.arc(0, 0, HUB + 14, 0, Math.PI * 2); g.stroke(); g.restore();
+  for (const p of pulse) { const k = (a - p.start) / 900; g.strokeStyle = `rgba(125,147,255,${0.8 * (1 - k)})`; g.lineWidth = 2; g.beginPath(); g.arc(CX, CY, HUB + 6 + k * 60, 0, Math.PI * 2); g.stroke(); }
+  g.fillStyle = "#f3f5fb"; g.font = '700 25px "Bricolage Grotesque", system-ui'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("Kafka", CX, CY - 7);
+  const label = hubLabels.filter((h) => h.start <= a).pop();
+  if (label) { g.fillStyle = "#9fb0ff"; g.font = "650 11.5px ui-monospace, Consolas, monospace"; g.fillText(label.text, CX, CY + 18); }
+  // packets
+  for (const p of packets) {
+    if (a < p.start || a > p.end + 120) continue;
+    const k = ease(Math.min(1, (a - p.start) / (p.end - p.start)));
+    const s = edge(p.from, p.to), e = edge(p.to, p.from);
+    const x = s.x + (e.x - s.x) * k, y = s.y + (e.y - s.y) * k;
+    const tail = 0.16; const k2 = Math.max(0, k - tail);
+    const grad = g.createLinearGradient(s.x + (e.x - s.x) * k2, s.y + (e.y - s.y) * k2, x, y);
+    grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, p.color);
+    g.strokeStyle = grad; g.lineWidth = p.big ? 3 : 2.2; g.beginPath(); g.moveTo(s.x + (e.x - s.x) * k2, s.y + (e.y - s.y) * k2); g.lineTo(x, y); g.stroke();
+    const gs = p.big ? 30 : 24; g.drawImage(halo(p.color), x - gs / 2, y - gs / 2, gs, gs);
+    g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x, y, p.big ? 2.6 : 2, 0, Math.PI * 2); g.fill();
+  }
+  // nodes
+  g.textAlign = "left";
+  for (const s of services) {
+    const p = pos[s];
+    const on = lights.filter((l) => l.s === s && a >= l.start && a < l.end).pop();
+    const glow = on ? Math.min(1, (on.end - a) / 300, (a - on.start) / 90 + 0.3) : 0;
+    const col = on ? on.color : "#7d93ff";
+    rr(p.x - NW / 2, p.y - NH / 2, NW, NH, 11);
+    if (on) { g.globalAlpha = 0.28 * glow; g.lineWidth = 9; g.strokeStyle = col; g.stroke(); g.globalAlpha = 1; }
+    g.fillStyle = on ? "rgba(24,30,58,.97)" : "rgba(14,17,28,.94)"; g.fill();
+    g.lineWidth = on ? 1.8 : 1; g.strokeStyle = on ? col : "rgba(255,255,255,.14)"; g.stroke();
+    // database
+    const w = writes.filter((x) => x.s === s && a >= x.start && a < x.start + 520).length;
+    const dx = p.x - NW / 2 + 15, dy = p.y;
+    if (w) g.drawImage(halo("#3ddc97"), dx - 13, dy - 13, 26, 26);
+    g.fillStyle = w ? "#3ddc97" : "rgba(255,255,255,.22)";
+    g.beginPath(); g.ellipse(dx, dy - 5, 5.5, 2.2, 0, 0, Math.PI * 2); g.fill();
+    g.fillRect(dx - 5.5, dy - 5, 11, 9); g.beginPath(); g.ellipse(dx, dy + 4, 5.5, 2.2, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = on ? "#ffffff" : "#c7cde0"; g.font = `${on ? 650 : 500} 12.5px ui-monospace, Consolas, monospace`; g.textBaseline = "middle";
+    g.fillText(s, dx + 13, dy + 0.5);
+  }
+  // clock and log
+  const t = Math.max(0, Math.min(M.end, (a - LEAD) / K));
+  clock.textContent = t.toFixed(1) + " ms";
+  while (logged < logs.length && logs[logged].at <= a) {
+    const l = logs[logged++];
+    const el = document.createElement("div"); el.className = "line " + l.cls;
+    el.innerHTML = `<span class="t">+${l.t.toFixed(1)}</span><span><span class="who"></span> <span class="what"></span> <span class="n"></span></span>`;
+    el.querySelector(".who").textContent = l.who; el.querySelector(".what").textContent = l.what; el.querySelector(".n").textContent = l.n;
+    lines.append(el);
+    while (lines.children.length > 22) lines.firstElementChild.remove();
+  }
+}
+window.__play = () => { requestAnimationFrame(frame); return true; };
+// Before play: the ring at rest, drawn once the fonts are in.
+document.fonts.load('700 25px "Bricolage Grotesque"').finally(() => draw(0));
+</script>
+</body>
+</html>

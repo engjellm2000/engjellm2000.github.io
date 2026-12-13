@@ -1,0 +1,57 @@
+{
+  "intro": {
+    "de": "Pantreg (früher ShopClass): ein Marktplatz aus 20 Go-Services, die über Kafka kommunizieren.",
+    "en": "Pantreg (formerly ShopClass): a marketplace of 20 Go services that talk through Kafka.",
+    "sq": "Pantreg (më parë ShopClass): një treg online me 20 shërbime Go që flasin përmes Kafka."
+  },
+  "search": {
+    "de": "Die Suche ist ein eigener Service, aktuell gehalten durch Katalog-Events.",
+    "en": "Search is a service of its own, kept current by catalog events.",
+    "sq": "Kërkimi është shërbim më vete, i përditësuar nga eventet e katalogut."
+  },
+  "cart": {
+    "de": "Der Warenkorb berechnet den Versand pro Shop, denn jeder Shop versendet selbst.",
+    "en": "The cart prices delivery per shop, because each shop ships on its own.",
+    "sq": "Shporta e llogarit dërgesën për çdo dyqan, sepse secili dyqan dërgon vetë."
+  },
+  "checkout": {
+    "de": "Bestellung als Gast mit Zahlung bei Lieferung: kein Konto, keine Karte nötig.",
+    "en": "Checkout as a guest, paying cash on delivery: no account and no card needed.",
+    "sq": "Porosi si mysafir, me pagesë në dorëzim: pa llogari dhe pa kartë."
+  },
+  "placed": {
+    "de": "Bestellung aufgegeben. Den Rest erledigen die Services selbst.",
+    "en": "Order placed. The services finish the rest on their own.",
+    "sq": "Porosia u krye. Pjesën tjetër e kryejnë vetë shërbimet."
+  },
+  "trace": {
+    "de": "Der echte Trace dieser Bestellung: Jeder Service reagiert auf Kafka-Events, mit eigener Datenbank.",
+    "en": "This order's real trace: each service reacts to Kafka events, with its own database.",
+    "sq": "Trace-i i vërtetë i kësaj porosie: çdo shërbim reagon ndaj eventeve Kafka, me databazën e vet."
+  },
+  "trace2": {
+    "de": "Betrugsprüfung, Reservierung, Zahlung, Versand: {services} Services in {ms} ms.",
+    "en": "Fraud check, stock reservation, payment, shipping: {services} services in {ms} ms.",
+    "sq": "Kontrolli i mashtrimit, rezervimi, pagesa, dërgesa: {services} shërbime në {ms} ms."
+  },
+  "jaeger": {
+    "de": "Derselbe Trace in Jaeger: OpenTelemetry verfolgt jeden Kafka-Schritt.",
+    "en": "The same trace in Jaeger: OpenTelemetry follows every Kafka hop.",
+    "sq": "I njëjti trace në Jaeger: OpenTelemetry e ndjek çdo hap të Kafka-s."
+  },
+  "staff": {
+    "de": "Die Team-Konsole nach Rollen: Bestellungen, Betrugsprüfung, Versand und Auszahlungen.",
+    "en": "The staff console, by role: orders, fraud review, shipping and seller payouts.",
+    "sq": "Paneli i stafit sipas rolit: porosi, shqyrtim mashtrimi, dërgesa dhe pagesa te shitësit."
+  },
+  "order": {
+    "de": "Dieselbe Bestellung im Team-Bereich: Risiko geprüft, Paket versandbereit, alles per Events.",
+    "en": "The same order for staff: risk check passed and parcel ready, all done through events.",
+    "sq": "E njëjta porosi për stafin: rreziku u kontrollua dhe pakoja është gati, gjithçka përmes eventeve."
+  },
+  "end": {
+    "de": "Quellcode, Tests und Architektur-Notizen auf GitHub.",
+    "en": "Source code, tests and architecture notes are on GitHub.",
+    "sq": "Kodi burimor, testet dhe shënimet e arkitekturës janë në GitHub."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "intro": {
+    "de": "BI Agent findet Veränderungen in den Verkäufen eines Shops und belegt jeden Befund.",
+    "en": "BI Agent finds what changed in a shop's sales, and shows the evidence for each finding.",
+    "sq": "BI Agent gjen çfarë ndryshoi në shitjet e një dyqani dhe e dëshmon çdo gjetje."
+  },
+  "run": {
+    "de": "Ein Klick vergleicht die letzten 30 Tage mit den 30 davor, mit synthetischen Bestellungen.",
+    "en": "One click compares the last 30 days with the 30 before, on a synthetic shop's orders.",
+    "sq": "Një klik krahason 30 ditët e fundit me 30 ditët para tyre, mbi porosi sintetike."
+  },
+  "metrics": {
+    "de": "Kennzahlen gegenüber dem Vorzeitraum, dazu Schwellenregeln für große Ausschläge.",
+    "en": "Key figures versus the previous window, and threshold rules that flag big moves.",
+    "sq": "Treguesit kundrejt periudhës së mëparshme, me rregulla pragu për lëvizjet e mëdha."
+  },
+  "drivers": {
+    "de": "Die Umsatzveränderung, aufgeschlüsselt nach Kategorie und nach Vertriebskanal.",
+    "en": "Revenue movement, broken down by category and by sales channel.",
+    "sq": "Lëvizja e të ardhurave, e ndarë sipas kategorisë dhe sipas kanalit të shitjes."
+  },
+  "finding": {
+    "de": "Jeder Befund kommt mit gemessenen Belegen und einem prüfbaren nächsten Schritt.",
+    "en": "Each finding comes with measured evidence and a testable next step.",
+    "sq": "Çdo gjetje vjen me dëshmi të matura dhe një hap të ardhshëm që mund të testohet."
+  },
+  "caveat": {
+    "de": "Hinweise, keine Beweise: Was sich gemeinsam bewegt, wird nicht als Ursache ausgegeben.",
+    "en": "Leads, not proof: a segment moving with an outcome is not shown as its cause.",
+    "sq": "Gjurmë, jo prova: një segment që lëviz bashkë me rezultatin nuk paraqitet si shkak."
+  },
+  "trace": {
+    "de": "Der Trace zeigt jeden Schritt: was erkannt, welche Segmente verglichen, was bestätigt wurde.",
+    "en": "The trace lists each step: what it detected, which segments it compared, what held up.",
+    "sq": "Trace-i tregon çdo hap: çfarë u zbulua, cilat segmente u krahasuan, çfarë u vërtetua."
+  },
+  "evals": {
+    "de": "Kein LLM: Der Planer ist deterministisch und gegen synthetische Störfälle getestet.",
+    "en": "No LLM: the planner is deterministic and tested against synthetic incident fixtures.",
+    "sq": "Pa LLM: planifikuesi është determinist dhe testohet me incidente sintetike."
+  },
+  "end": {
+    "de": "Quellcode, Tests und Evaluationsnotizen auf GitHub.",
+    "en": "Source code, tests and evaluation notes are on GitHub.",
+    "sq": "Kodi burimor, testet dhe shënimet e vlerësimit janë në GitHub."
+  }
+}

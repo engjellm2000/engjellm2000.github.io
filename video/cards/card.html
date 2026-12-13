@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=block">
+<style>
+  :root { --ink: #f3f5fb; --text: #d3d8e6; --muted: #9aa2b8; --faint: #6f778d; --accent: #7d93ff; --accent-strong: #4f6dff;
+          --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05060a; color: var(--ink); }
+  #__vc { display: none !important; }
+  body { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(1100px 680px at 80% 28%, rgba(79,109,255,.24), transparent 62%),
+      radial-gradient(900px 600px at 6% 108%, rgba(125,147,255,.12), transparent 60%),
+      radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.2px) 0 0 / 28px 28px,
+      #05060a; }
+  .orbit { position: absolute; right: -170px; top: 50%; width: 760px; height: 760px; margin-top: -380px; opacity: 0; }
+  .orbit circle { fill: none; stroke: rgba(125,147,255,.28); stroke-width: 1.2; }
+  .orbit .dash { stroke-dasharray: 3 9; stroke: rgba(125,147,255,.38); }
+  .orbit .node { fill: #7d93ff; stroke: none; }
+  .orbit g { transform-origin: 380px 380px; }
+  .wrap { position: absolute; left: 96px; right: 96px; top: 50%; transform: translateY(-54%); }
+  .kicker { font: 500 15px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+  .kicker::before { content: ""; width: 36px; height: 2px; background: var(--accent-strong); border-radius: 2px; }
+  h1 { font-family: "Bricolage Grotesque", "Segoe UI Variable Display", system-ui, sans-serif; font-weight: 680; font-size: 128px;
+       line-height: .95; letter-spacing: -.035em; margin: 26px 0 0; max-width: 980px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; padding: 0; list-style: none; max-width: 900px; }
+  .stack li { font: 500 17px/1 var(--mono); color: var(--text); padding: 10px 15px; border-radius: 999px;
+              border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.045); }
+  .repo { display: flex; align-items: center; gap: 14px; margin-top: 40px; font: 500 26px/1.2 var(--mono); color: var(--text); }
+  .repo[hidden] { display: none; }
+  .repo.long { font-size: 21px; gap: 12px; }
+  .repo svg { width: 30px; height: 30px; fill: var(--ink); flex: none; }
+  .footer { position: absolute; left: 96px; bottom: 56px; font: 500 15px/1 var(--mono); color: var(--faint); letter-spacing: .04em; }
+  .kicker, h1, .stack li, .repo, .footer { opacity: 0; transform: translateY(22px); }
+  body.play .kicker, body.play h1, body.play .stack li, body.play .repo, body.play .footer { animation: rise .8s cubic-bezier(.2,.8,.2,1) forwards; }
+  body.play .kicker { animation-delay: .05s; }
+  body.play h1 { animation-delay: .14s; }
+  body.play .repo { animation-delay: .5s; }
+  body.play .footer { animation-delay: .8s; }
+  body.play .orbit { animation: fade 1.4s ease .1s forwards; }
+  body.play .orbit g.spin { animation: spin 40s linear infinite; }
+  body.play .orbit g.spin2 { animation: spin 64s linear infinite reverse; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<svg class="orbit" viewBox="0 0 760 760" aria-hidden="true">
+  <g class="spin"><circle cx="380" cy="380" r="360" class="dash"/><circle class="node" cx="740" cy="380" r="5"/><circle class="node" cx="200" cy="68" r="4"/></g>
+  <g class="spin2"><circle cx="380" cy="380" r="270"/><circle class="node" cx="110" cy="380" r="4.5"/><circle class="node" cx="571" cy="571" r="3.5"/></g>
+  <g class="spin"><circle cx="380" cy="380" r="180" class="dash"/><circle class="node" cx="380" cy="200" r="4"/></g>
+  <circle cx="380" cy="380" r="90"/>
+</svg>
+<div class="wrap">
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <ul class="stack" id="stack"></ul>
+  <div class="repo" id="repo" hidden><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span id="repotext"></span></div>
+</div>
+<div class="footer" id="footer"></div>
+<script>
+  const c = JSON.parse(decodeURIComponent(location.hash.slice(1) || "{}"));
+  const set = (id, v) => { if (v) document.getElementById(id).textContent = v; };
+  set("kicker", c.kicker); set("footer", c.footer);
+  const title = document.getElementById("title");
+  title.textContent = c.title || "";
+  if (c.accent && c.title && c.title.includes(c.accent)) {
+    const [a, b] = c.title.split(c.accent);
+    title.textContent = a; const em = document.createElement("em"); em.textContent = c.accent; title.append(em, b);
+  }
+  if (c.size) title.style.fontSize = c.size + "px";
+  const stack = document.getElementById("stack");
+  (c.stack || []).forEach((s, i) => { const li = document.createElement("li"); li.textContent = s; li.style.animationDelay = (0.42 + i * 0.07) + "s"; stack.append(li); });
+  if (c.repo) { const r = document.getElementById("repo"); r.hidden = false; r.classList.toggle("long", c.repo.length > 52); set("repotext", c.repo); }
+  if (!c.kicker) document.getElementById("kicker").remove();
+</script>
+</body>
+</html>

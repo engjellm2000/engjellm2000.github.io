@@ -1,0 +1,47 @@
+{
+  "intro": {
+    "de": "MITTE: deutscher Marktplatz, in Go als modularer Monolith auf PostgreSQL.",
+    "en": "MITTE: a German marketplace, built in Go as a modular monolith on PostgreSQL.",
+    "sq": "MITTE: treg online gjerman, i ndërtuar në Go si monolit modular mbi PostgreSQL."
+  },
+  "assistant": {
+    "de": "Der Assistent antwortet aus dem Live-Sortiment; ohne Gemini-Schlüssel, wie hier, per regelbasiertem Fallback.",
+    "en": "The assistant answers from the live catalogue; without a Gemini key, as here, via its rule-based fallback.",
+    "sq": "Asistenti përgjigjet nga katalogu aktual; pa çelës Gemini, si këtu, përmes rezervës me rregulla."
+  },
+  "product": {
+    "de": "Beim Hinzufügen wird der Bestand unter einer Zeilensperre geprüft.",
+    "en": "Adding to the cart checks the stock under a PostgreSQL row lock.",
+    "sq": "Kur shtohet në shportë, stoku kontrollohet nën një bllokim rreshti."
+  },
+  "cart": {
+    "de": "Aktionen greifen automatisch, und der Warenkorb zeigt, was zum Gratisversand fehlt.",
+    "en": "Campaigns apply by themselves, and the cart shows what is missing for free shipping.",
+    "sq": "Fushatat zbatohen vetë, dhe shporta tregon sa mungon për transport falas."
+  },
+  "checkout": {
+    "de": "Eine Transaktion reserviert den Bestand und speichert Bestellung und Event zusammen.",
+    "en": "One transaction reserves the stock and saves the order together with its event.",
+    "sq": "Një transaksion rezervon stokun dhe e ruan porosinë bashkë me eventin e saj."
+  },
+  "invoice": {
+    "de": "Kauf auf Rechnung: Eine Sandbox ersetzt die Freigabe des Zahlungsanbieters.",
+    "en": "Pay by invoice: a sandbox stands in for the payment provider's approval.",
+    "sq": "Pagesë me faturë: një sandbox zëvendëson miratimin e ofruesit të pagesave."
+  },
+  "relays": {
+    "de": "E-Mails und Bestell-Events warten in Outbox-Tabellen; Relays liefern sie an Mailpit und Kafka.",
+    "en": "Emails and order events wait in outbox tables; relays deliver them to Mailpit and Kafka.",
+    "sq": "Email-et dhe eventet e porosisë presin në tabela outbox; relay-t i dërgojnë te Mailpit dhe Kafka."
+  },
+  "oms": {
+    "de": "Im OMS sieht das Team die Bestellung: Rechnung freigegeben, E-Mails versendet, als Nächstes Picken.",
+    "en": "Staff see the order in the OMS: invoice approved, emails sent, next step picking.",
+    "sq": "Në OMS, stafi sheh porosinë: fatura e miratuar, email-et e dërguara, hapi tjetër mbledhja e artikujve."
+  },
+  "end": {
+    "de": "Quellcode auf GitHub; Demo-Sortiment von Open Beauty Facts.",
+    "en": "Source code on GitHub; demo catalogue from Open Beauty Facts.",
+    "sq": "Kodi burimor në GitHub; katalogu demo nga Open Beauty Facts."
+  }
+}
