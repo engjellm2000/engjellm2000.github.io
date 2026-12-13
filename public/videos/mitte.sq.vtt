@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.118 --> 00:00:05.286
+MITTE: treg online gjerman, i ndërtuar në Go si monolit modular mbi PostgreSQL.
+
+2
+00:00:05.286 --> 00:00:14.180
+Asistenti përgjigjet nga katalogu aktual; pa çelës Gemini, si këtu, përmes rezervës me rregulla.
+
+3
+00:00:14.180 --> 00:00:20.364
+Kur shtohet në shportë, stoku kontrollohet nën një bllokim rreshti.
+
+4
+00:00:20.364 --> 00:00:25.804
+Fushatat zbatohen vetë, dhe shporta tregon sa mungon për transport falas.
+
+5
+00:00:25.804 --> 00:00:31.128
+Një transaksion rezervon stokun dhe e ruan porosinë bashkë me eventin e saj.
+
+6
+00:00:31.128 --> 00:00:36.576
+Pagesë me faturë: një sandbox zëvendëson miratimin e ofruesit të pagesave.
+
+7
+00:00:36.576 --> 00:00:42.550
+Email-et dhe eventet e porosisë presin në tabela outbox; relay-t i dërgojnë te Mailpit dhe Kafka.
+
+8
+00:00:42.550 --> 00:00:51.486
+Në OMS, stafi sheh porosinë: fatura e miratuar, email-et e dërguara, hapi tjetër mbledhja e artikujve.
+
+9
+00:00:51.486 --> 00:00:55.604
+Kodi burimor në GitHub; katalogu demo nga Open Beauty Facts.

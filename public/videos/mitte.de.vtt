@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.118 --> 00:00:05.286
+MITTE: deutscher Marktplatz, in Go als modularer Monolith auf PostgreSQL.
+
+2
+00:00:05.286 --> 00:00:14.180
+Der Assistent antwortet aus dem Live-Sortiment; ohne Gemini-Schlüssel, wie hier, per regelbasiertem Fallback.
+
+3
+00:00:14.180 --> 00:00:20.364
+Beim Hinzufügen wird der Bestand unter einer Zeilensperre geprüft.
+
+4
+00:00:20.364 --> 00:00:25.804
+Aktionen greifen automatisch, und der Warenkorb zeigt, was zum Gratisversand fehlt.
+
+5
+00:00:25.804 --> 00:00:31.128
+Eine Transaktion reserviert den Bestand und speichert Bestellung und Event zusammen.
+
+6
+00:00:31.128 --> 00:00:36.576
+Kauf auf Rechnung: Eine Sandbox ersetzt die Freigabe des Zahlungsanbieters.
+
+7
+00:00:36.576 --> 00:00:42.550
+E-Mails und Bestell-Events warten in Outbox-Tabellen; Relays liefern sie an Mailpit und Kafka.
+
+8
+00:00:42.550 --> 00:00:51.486
+Im OMS sieht das Team die Bestellung: Rechnung freigegeben, E-Mails versendet, als Nächstes Picken.
+
+9
+00:00:51.486 --> 00:00:55.604
+Quellcode auf GitHub; Demo-Sortiment von Open Beauty Facts.

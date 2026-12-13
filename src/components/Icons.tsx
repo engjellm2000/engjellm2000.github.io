@@ -1,7 +1,8 @@
 /** Inline SVG sprite (icons + the arrow marker used by the diagrams) and a small <Icon> helper. */
 export type IconName =
   | "github" | "linkedin" | "mail" | "download" | "arrow" | "external" | "server" | "network"
-  | "database" | "layout" | "cloud" | "shield" | "search" | "code" | "menu";
+  | "database" | "layout" | "cloud" | "shield" | "search" | "code" | "menu"
+  | "play" | "pause" | "replay" | "expand";
 
 export function Icon({ name, className = "icon" }: { name: IconName; className?: string }) {
   return (
@@ -34,6 +35,10 @@ export function SvgSprite() {
     <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.4-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.25"/><path d="M4.6 4.6v4.2h4.2"/></g></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></g></symbol>
     </svg>
   );
 }

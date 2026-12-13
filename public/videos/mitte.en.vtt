@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.118 --> 00:00:05.286
+MITTE: a German marketplace, built in Go as a modular monolith on PostgreSQL.
+
+2
+00:00:05.286 --> 00:00:14.180
+The assistant answers from the live catalogue; without a Gemini key, as here, via its rule-based fallback.
+
+3
+00:00:14.180 --> 00:00:20.364
+Adding to the cart checks the stock under a PostgreSQL row lock.
+
+4
+00:00:20.364 --> 00:00:25.804
+Campaigns apply by themselves, and the cart shows what is missing for free shipping.
+
+5
+00:00:25.804 --> 00:00:31.128
+One transaction reserves the stock and saves the order together with its event.
+
+6
+00:00:31.128 --> 00:00:36.576
+Pay by invoice: a sandbox stands in for the payment provider's approval.
+
+7
+00:00:36.576 --> 00:00:42.550
+Emails and order events wait in outbox tables; relays deliver them to Mailpit and Kafka.
+
+8
+00:00:42.550 --> 00:00:51.486
+Staff see the order in the OMS: invoice approved, emails sent, next step picking.
+
+9
+00:00:51.486 --> 00:00:55.604
+Source code on GitHub; demo catalogue from Open Beauty Facts.

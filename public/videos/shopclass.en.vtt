@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.232 --> 00:00:05.730
+Pantreg (formerly ShopClass): a marketplace of 20 Go services that talk through Kafka.
+
+2
+00:00:05.730 --> 00:00:11.485
+Search is a service of its own, kept current by catalog events.
+
+3
+00:00:11.485 --> 00:00:16.054
+The cart prices delivery per shop, because each shop ships on its own.
+
+4
+00:00:16.054 --> 00:00:22.793
+Checkout as a guest, paying cash on delivery: no account and no card needed.
+
+5
+00:00:22.793 --> 00:00:26.468
+Order placed. The services finish the rest on their own.
+
+6
+00:00:26.468 --> 00:00:32.470
+This order's real trace: each service reacts to Kafka events, with its own database.
+
+7
+00:00:32.470 --> 00:00:37.533
+Fraud check, stock reservation, payment, shipping: 14 services in 816 ms.
+
+8
+00:00:37.533 --> 00:00:41.887
+The same trace in Jaeger: OpenTelemetry follows every Kafka hop.
+
+9
+00:00:41.887 --> 00:00:47.325
+The staff console, by role: orders, fraud review, shipping and seller payouts.
+
+10
+00:00:47.325 --> 00:00:53.078
+The same order for staff: risk check passed and parcel ready, all done through events.
+
+11
+00:00:53.078 --> 00:00:57.106
+Source code, tests and architecture notes are on GitHub.

@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.129 --> 00:00:05.649
+BI Agent gjen çfarë ndryshoi në shitjet e një dyqani dhe e dëshmon çdo gjetje.
+
+2
+00:00:05.649 --> 00:00:11.109
+Një klik krahason 30 ditët e fundit me 30 ditët para tyre, mbi porosi sintetike.
+
+3
+00:00:11.109 --> 00:00:16.565
+Treguesit kundrejt periudhës së mëparshme, me rregulla pragu për lëvizjet e mëdha.
+
+4
+00:00:16.565 --> 00:00:21.717
+Lëvizja e të ardhurave, e ndarë sipas kategorisë dhe sipas kanalit të shitjes.
+
+5
+00:00:21.717 --> 00:00:27.881
+Çdo gjetje vjen me dëshmi të matura dhe një hap të ardhshëm që mund të testohet.
+
+6
+00:00:27.881 --> 00:00:33.651
+Gjurmë, jo prova: një segment që lëviz bashkë me rezultatin nuk paraqitet si shkak.
+
+7
+00:00:33.651 --> 00:00:39.511
+Trace-i tregon çdo hap: çfarë u zbulua, cilat segmente u krahasuan, çfarë u vërtetua.
+
+8
+00:00:39.511 --> 00:00:44.826
+Pa LLM: planifikuesi është determinist dhe testohet me incidente sintetike.
+
+9
+00:00:44.826 --> 00:00:48.930
+Kodi burimor, testet dhe shënimet e vlerësimit janë në GitHub.

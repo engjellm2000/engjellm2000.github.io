@@ -10,6 +10,8 @@ import type { Key } from "../i18n/strings";
 import { Icon } from "./Icons";
 import { BiAgentDiagram, MitteDiagram, ShopClassDiagram, ThesisDiagram } from "./Diagrams";
 import { PROJECTS, type Project } from "../data/projects";
+import { VIDEOS } from "../data/videos";
+import { ProjectVideo } from "./ProjectVideo";
 import { EXCERPTS, type Excerpt } from "../data/code";
 import { fmtMB, fold, LANG_COL, useGitHub, type Repo } from "../lib/github";
 import { reducedMotion } from "../lib/env";
@@ -74,8 +76,10 @@ function ProjectCard({ p }: { p: Project }) {
     setTab(next);
     document.getElementById(`${p.id}-tab-${next}`)?.focus();
   };
+  const video = VIDEOS[p.id];
   return (
     <motion.article className="project" id={p.id} aria-labelledby={`${p.id}-title`} data-station={p.id} {...reveal}>
+      {video && <ProjectVideo id={p.id} title={title} duration={video.duration} />}
       <div className="project-meta">
         <p className="project-index">{p.num} <span>{t(p.kind)}</span> · {p.year}</p>
         <h3 id={`${p.id}-title`}>{title}</h3>

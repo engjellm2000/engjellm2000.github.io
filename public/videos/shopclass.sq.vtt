@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.232 --> 00:00:05.730
+Pantreg (më parë ShopClass): një treg online me 20 shërbime Go që flasin përmes Kafka.
+
+2
+00:00:05.730 --> 00:00:11.485
+Kërkimi është shërbim më vete, i përditësuar nga eventet e katalogut.
+
+3
+00:00:11.485 --> 00:00:16.054
+Shporta e llogarit dërgesën për çdo dyqan, sepse secili dyqan dërgon vetë.
+
+4
+00:00:16.054 --> 00:00:22.793
+Porosi si mysafir, me pagesë në dorëzim: pa llogari dhe pa kartë.
+
+5
+00:00:22.793 --> 00:00:26.468
+Porosia u krye. Pjesën tjetër e kryejnë vetë shërbimet.
+
+6
+00:00:26.468 --> 00:00:32.470
+Trace-i i vërtetë i kësaj porosie: çdo shërbim reagon ndaj eventeve Kafka, me databazën e vet.
+
+7
+00:00:32.470 --> 00:00:37.533
+Kontrolli i mashtrimit, rezervimi, pagesa, dërgesa: 14 shërbime në 816 ms.
+
+8
+00:00:37.533 --> 00:00:41.887
+I njëjti trace në Jaeger: OpenTelemetry e ndjek çdo hap të Kafka-s.
+
+9
+00:00:41.887 --> 00:00:47.325
+Paneli i stafit sipas rolit: porosi, shqyrtim mashtrimi, dërgesa dhe pagesa te shitësit.
+
+10
+00:00:47.325 --> 00:00:53.078
+E njëjta porosi për stafin: rreziku u kontrollua dhe pakoja është gati, gjithçka përmes eventeve.
+
+11
+00:00:53.078 --> 00:00:57.106
+Kodi burimor, testet dhe shënimet e arkitekturës janë në GitHub.

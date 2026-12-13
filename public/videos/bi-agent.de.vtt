@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.129 --> 00:00:05.649
+BI Agent findet Veränderungen in den Verkäufen eines Shops und belegt jeden Befund.
+
+2
+00:00:05.649 --> 00:00:11.109
+Ein Klick vergleicht die letzten 30 Tage mit den 30 davor, mit synthetischen Bestellungen.
+
+3
+00:00:11.109 --> 00:00:16.565
+Kennzahlen gegenüber dem Vorzeitraum, dazu Schwellenregeln für große Ausschläge.
+
+4
+00:00:16.565 --> 00:00:21.717
+Die Umsatzveränderung, aufgeschlüsselt nach Kategorie und nach Vertriebskanal.
+
+5
+00:00:21.717 --> 00:00:27.881
+Jeder Befund kommt mit gemessenen Belegen und einem prüfbaren nächsten Schritt.
+
+6
+00:00:27.881 --> 00:00:33.651
+Hinweise, keine Beweise: Was sich gemeinsam bewegt, wird nicht als Ursache ausgegeben.
+
+7
+00:00:33.651 --> 00:00:39.511
+Der Trace zeigt jeden Schritt: was erkannt, welche Segmente verglichen, was bestätigt wurde.
+
+8
+00:00:39.511 --> 00:00:44.826
+Kein LLM: Der Planer ist deterministisch und gegen synthetische Störfälle getestet.
+
+9
+00:00:44.826 --> 00:00:48.930
+Quellcode, Tests und Evaluationsnotizen auf GitHub.
